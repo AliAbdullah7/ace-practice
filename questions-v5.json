@@ -1,154 +1,46 @@
 {
-  "version": "ace-v5-2026-12-02",
+  "version": "ace-v5-2026-12-02-expanded",
   "reviewed": "2026-12-02",
   "questions": [
     {
-      "id": "v5-01",
+      "id": "v5-discussion-06",
       "source": {
-        "file": "GCPACE 2.pdf",
-        "question": 151,
-        "pages": [
-          101
-        ],
-        "printedAnswer": "A",
-        "verifiedAnswer": "A"
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
       },
       "studyDay": 7,
       "conceptRefs": [
-        87
+        101
       ],
-      "topic": "Restrict outbound ports",
-      "question": "You are working with a user to set up an application in a new VPC behind a firewall. The user is concerned about data egress. You want to configure the fewest open egress ports. What should you do?",
+      "topic": "Identify the Shielded VM boot check",
+      "question": "A security review requires a supported Compute Engine VM to verify signatures of boot components and refuse to load components whose signatures are not trusted. Which Shielded VM feature performs that check?",
       "options": [
         {
-          "text": "Set up a low-priority (65534) rule that blocks all egress and a high-priority rule (1000) that allows only the appropriate ports.",
-          "explanation": "A deny-all egress rule at 65534 overrides the implied allow at 65535. The narrower allow at 1000 wins for the required ports, leaving other outbound connections blocked."
+          "text": "Deletion protection.",
+          "explanation": "Deletion protection rejects supported VM delete requests. It does not verify firmware, bootloader or kernel signatures."
         },
         {
-          "text": "Set up a high-priority (1000) rule that pairs both ingress and egress ports.",
-          "explanation": "A VPC firewall rule has one direction. Pairing ingress and egress in one rule does not define the required outbound default-deny policy."
+          "text": "A sole-tenant node.",
+          "explanation": "Sole tenancy dedicates physical host capacity. It is not the signature-validation mechanism used during the VM boot process."
         },
         {
-          "text": "Set up a high-priority (1000) rule that blocks all egress and a low-priority (65534) rule that allows only the appropriate ports.",
-          "explanation": "The deny at 1000 wins before the allow at 65534 is reached. This blocks even the ports that the application needs."
+          "text": "Secure Boot.",
+          "explanation": "Secure Boot verifies boot-component signatures against trusted keys and can halt startup when signature verification fails."
         },
         {
-          "text": "Set up a high-priority (1000) rule to allow the appropriate ports.",
-          "explanation": "Adding an allow does not remove the implied allow-all egress rule. Other outbound ports would remain available."
-        }
-      ],
-      "answer": 0,
-      "reviewNote": {
-        "kind": "clarification",
-        "text": "The port-control task is outbound here. Lower numeric priorities take precedence. Stateful response traffic and always-allowed traffic are separate firewall behaviors; these rules govern new connections subject to VPC firewall evaluation."
-      },
-      "docs": [
-        {
-          "title": "VPC firewall rule direction, priority and implied rules",
-          "url": "https://docs.cloud.google.com/firewall/docs/firewalls"
-        }
-      ]
-    },
-    {
-      "id": "v5-02",
-      "source": {
-        "file": "GCPACE 2.pdf",
-        "question": 162,
-        "pages": [
-          108
-        ],
-        "printedAnswer": "C",
-        "verifiedAnswer": "C"
-      },
-      "studyDay": 8,
-      "conceptRefs": [
-        119
-      ],
-      "topic": "Synchronize newly arriving local files",
-      "question": "You are working for a hospital that stores Its medical images in an on-premises data room. The hospital wants to use Cloud Storage for archival storage of these images. The hospital wants an automated process to upload any new medical images to Cloud Storage. You need to design and implement a solution. What should you do?",
-      "options": [
-        {
-          "text": "Deploy a Dataflow job from the batch template \"Datastore lo Cloud Storage\" Schedule the batch job on the desired interval",
-          "explanation": "This template reads Datastore data. The source here is a local directory of medical images, so that template does not upload the hospital files."
-        },
-        {
-          "text": "In the Cloud Console, go to Cloud Storage Upload the relevant images to the appropriate bucket",
-          "explanation": "A console upload handles selected files manually. It does not provide the recurring automated upload process requested for newly arriving images."
-        },
-        {
-          "text": "Create a script that uses the gsutil command line interface to synchronize the on-premises storage with Cloud Storage Schedule the script as a cron job",
-          "explanation": "A scheduled synchronization script compares the local source with the bucket and transfers new or changed files on subsequent runs. It supplies both file transfer and recurring execution."
-        },
-        {
-          "text": "Create a Pub/Sub topic, and enable a Cloud Storage trigger for the Pub/Sub topic. Create an application that sends all medical images to the Pub/Sub lope",
-          "explanation": "Cloud Storage notifications describe events in the bucket. They do not discover files in the on-premises directory or upload their contents; sending image data through Pub/Sub is not the offered file-sync workflow."
+          "text": "A preemptible provisioning model.",
+          "explanation": "Preemptible provisioning changes interruption and pricing behavior. It does not provide boot-component signature validation."
         }
       ],
       "answer": 2,
       "reviewNote": {
-        "kind": "legacy",
-        "text": "The PDF uses gsutil, which remains available but is no longer the recommended Storage CLI. For new work use gcloud storage rsync. Configure authenticated bucket access, recursive paths, scheduling and retry monitoring. Avoid deletion flags unless a mirror that deletes destination files is intended."
+        "kind": "original",
+        "text": "Original feature-identification question from the Shielded VM discussion. vTPM records measurements and integrity monitoring compares them with a baseline. Check guest compatibility before enabling Secure Boot; it is not a general uptime control."
       },
       "docs": [
         {
-          "title": "Current directory synchronization command",
-          "url": "https://docs.cloud.google.com/sdk/gcloud/reference/storage/rsync"
-        },
-        {
-          "title": "gsutil status and migration guidance",
-          "url": "https://docs.cloud.google.com/storage/docs/gsutil"
-        }
-      ]
-    },
-    {
-      "id": "v5-03",
-      "source": {
-        "file": "GCPACE 2.pdf",
-        "question": 158,
-        "pages": [
-          105,
-          106
-        ],
-        "printedAnswer": "C",
-        "verifiedAnswer": "C"
-      },
-      "studyDay": 7,
-      "conceptRefs": [
-        102
-      ],
-      "topic": "Keep production permissions explicit",
-      "question": "Your company uses a large number of Google Cloud services centralized in a single project. All teams have specific projects for testing and development. The DevOps team needs access to all of the production services in order to perform their job. You want to prevent Google Cloud product changes from broadening their permissions in the future. You want to follow Google-recommended practices. What should you do?",
-      "options": [
-        {
-          "text": "Grant all members of the DevOps team the role of Project Editor on the organization level.",
-          "explanation": "An organization-level Editor grant reaches well beyond the production project. Its Google-managed permission bundle also fails the requirement to prevent future automatic expansion."
-        },
-        {
-          "text": "Grant all members of the DevOps team the role of Project Editor on the production project.",
-          "explanation": "The project scope is narrower, but Editor remains a broad basic role. Its permission bundle is managed by Google rather than fixed by your explicit custom definition."
-        },
-        {
-          "text": "Create a custom role that combines the required permissions. Grant the DevOps team the custom role on the production project.",
-          "explanation": "A project-scoped custom role lets the team enumerate the required production permissions. Google does not automatically add new service permissions to that custom role."
-        },
-        {
-          "text": "Create a custom role that combines the required permissions. Grant the DevOps team the custom role on the organization level.",
-          "explanation": "The explicit permission list helps, but granting it at the organization level extends access to descendant projects, including environments outside the stated production scope."
-        }
-      ],
-      "answer": 2,
-      "reviewNote": {
-        "kind": "clarification",
-        "text": "This question adds a future-permission constraint to custom-role design. Custom roles require maintenance and do not override other existing grants. Usually prefer suitable predefined roles; the explicit requirement here justifies maintaining a custom role."
-      },
-      "docs": [
-        {
-          "title": "Choose a role type",
-          "url": "https://docs.cloud.google.com/iam/docs/choose-role-type"
-        },
-        {
-          "title": "Roles and custom-role scope",
-          "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+          "title": "Shielded VM and Secure Boot",
+          "url": "https://docs.cloud.google.com/compute/shielded-vm/docs/shielded-vm"
         }
       ]
     },
@@ -208,104 +100,44 @@
       ]
     },
     {
-      "id": "v5-05",
+      "id": "v5-discussion-17",
       "source": {
-        "file": "GCPACE 2.pdf",
-        "question": 169,
-        "pages": [
-          112
-        ],
-        "printedAnswer": "C",
-        "verifiedAnswer": "C"
-      },
-      "studyDay": 7,
-      "conceptRefs": [
-        91
-      ],
-      "topic": "HA hybrid routing and failover capacity",
-      "question": "You have been asked to create robust Virtual Private Network (VPN) connectivity between a new Virtual Private Cloud (VPC) and a remote site. Key requirements include dynamic routing, a shared address space of 10.19.0.1/22, and no overprovisioning of tunnels during a failover event. You want to follow Google-recommended practices to set up a high availability Cloud VPN. What should you do?",
-      "options": [
-        {
-          "text": "Use a custom mode VPC network, configure static routes, and use active/passive routing",
-          "explanation": "A custom network lets you choose address ranges, but static routes do not meet the explicit dynamic-routing requirement. HA VPN requires BGP."
-        },
-        {
-          "text": "Use an automatic mode VPC network, configure static routes, and use active/active routing",
-          "explanation": "Static routes fail the dynamic-routing requirement. Active-active operation also makes combined normal capacity larger than the capacity after one tunnel fails."
-        },
-        {
-          "text": "Use a custom mode VPC network use Cloud Router border gateway protocol (86P) routes, and use active/passive routing",
-          "explanation": "Custom mode supports deliberate subnet planning. Cloud Router supplies dynamic BGP routes, while an active-passive pair preserves the same usable one-tunnel bandwidth after failover."
-        },
-        {
-          "text": "Use an automatic mode VPC network, use Cloud Router border gateway protocol (BGP) routes and configure policy-based routing",
-          "explanation": "HA VPN uses dynamic BGP routing with broad traffic selectors, rather than the Classic VPN policy-based configuration offered here. Automatic-mode subnet allocation also does not express the requested custom address plan."
-        }
-      ],
-      "answer": 2,
-      "reviewNote": {
-        "kind": "source-typo",
-        "text": "The source prints 86P where BGP is intended and writes an address within a /22 rather than its canonical network base. Preserve the source text; plan valid non-overlapping local and remote subnets (10.19.0.1 belongs to 10.19.0.0/22). Identical overlapping subnets on both sides are not supported by this choice. Active-passive means both tunnels exist, with route priorities choosing the preferred path; failover can still lose packets temporarily."
-      },
-      "docs": [
-        {
-          "title": "HA VPN topologies and active-passive routing",
-          "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/topologies"
-        },
-        {
-          "title": "VPN networks and routing requirements",
-          "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/choosing-networks-routing"
-        }
-      ]
-    },
-    {
-      "id": "v5-06",
-      "source": {
-        "file": "GCPACE 2.pdf",
-        "question": 183,
-        "pages": [
-          118
-        ],
-        "printedAnswer": "B",
-        "verifiedAnswer": "B"
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
       },
       "studyDay": 8,
       "conceptRefs": [
-        122
+        114
       ],
-      "topic": "Managed Marketplace database versus self-hosting",
-      "question": "You are creating an application that will run on Google Kubernetes Engine. You have identified MongoDB as the most suitable database system for your application and want to deploy a managed MongoDB environment that provides a support SL A. What should you do?",
+      "topic": "New log routing does not backfill history",
+      "question": "Yesterday's application logs are still retained in a Cloud Logging bucket. Today a team creates a correctly configured sink to BigQuery. New matching entries arrive in BigQuery, but yesterday's entries do not. What is the expected explanation?",
       "options": [
         {
-          "text": "Create a Cloud Bigtable cluster and use the HBase API",
-          "explanation": "Bigtable is a different database and its HBase API is not a managed MongoDB deployment. It does not meet the specified database choice."
+          "text": "A new sink routes incoming matching entries; copying retained historical logs requires a separate supported workflow.",
+          "explanation": "Log Router sinks are not retroactive. Existing bucket data can be copied through a separate supported process, such as copying retained logs to Cloud Storage."
         },
         {
-          "text": "Deploy MongoDB Alias from the Google Cloud Marketplace",
-          "explanation": "The source means MongoDB Atlas, the managed database available through Marketplace. Choose a deployment and support plan whose availability and support terms meet the requirement."
+          "text": "BigQuery automatically deletes every log entry more than one hour old.",
+          "explanation": "There is no universal one-hour deletion rule for BigQuery log exports. The observed boundary is sink creation, not that invented retention limit."
         },
         {
-          "text": "Download a MongoDB installation package and run it on Compute Engine instances",
-          "explanation": "Installing MongoDB on a VM leaves database operations and support arrangements with your team. A VM infrastructure SLA does not turn the database into a managed MongoDB service."
+          "text": "The sink can only work if Cloud Scheduler reads and inserts every new entry.",
+          "explanation": "Cloud Logging can route new entries directly. A custom Scheduler-driven copier is not required for normal sink delivery."
         },
         {
-          "text": "Download a MongoDB installation package, and run it on a Managed Instance Group",
-          "explanation": "A managed instance group manages VM instances, not MongoDB database operations, replication safety or vendor support. Installing the database there does not supply the requested managed service."
+          "text": "Changing the sink name automatically replays all prior entries.",
+          "explanation": "Renaming a sink does not create a historical replay operation. Retained old entries require a separate workflow."
         }
       ],
-      "answer": 1,
+      "answer": 0,
       "reviewNote": {
-        "kind": "source-typo",
-        "text": "The PDF prints MongoDB Alias for Atlas and splits SLA across a line break. The question is retained with that wording. Google distinguishes managed Atlas from Marketplace Community Edition and self-hosted installations. A support or availability commitment depends on the selected Atlas tier and contract; Marketplace procurement alone is not an SLA."
+        "kind": "original",
+        "text": "Original question that makes the missing-history issue explicit. The historical entries are retained, so a separate copy workflow is possible; a new sink alone does not backfill them."
       },
       "docs": [
         {
-          "title": "Google Cloud: managed Atlas versus Community Edition",
-          "url": "https://cloud.google.com/blog/topics/partners/mongodb-atlas-or-community-edition-pros-and-cons"
-        },
-        {
-          "title": "Google Cloud: Atlas Marketplace integration",
-          "url": "https://cloud.google.com/blog/topics/partners/mongodb-expands-partnership-with-google-cloud"
+          "title": "Log routing and historical entries",
+          "url": "https://docs.cloud.google.com/logging/docs/routing/overview"
         }
       ]
     },
@@ -366,53 +198,179 @@
       ]
     },
     {
-      "id": "v5-08",
+      "id": "v5-discussion-04",
       "source": {
-        "file": "GCPACE 2.pdf",
-        "question": 184,
-        "pages": [
-          118
-        ],
-        "printedAnswer": "A",
-        "verifiedAnswer": "A"
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        97
+      ],
+      "topic": "Image admission versus runtime isolation",
+      "question": "A GKE team already uses sandboxed execution for untrusted workloads. It now needs to reject deployments unless the container image has an attestation from an approved release process. Which additional control directly enforces this admission requirement?",
+      "options": [
+        {
+          "text": "Use only a Container-Optimized OS node image.",
+          "explanation": "A node operating system does not verify that each deployed image has the required release-process attestation. Node hardening is a separate control."
+        },
+        {
+          "text": "Configure a Binary Authorization enforcement policy requiring the approved attestation.",
+          "explanation": "Binary Authorization can evaluate required attestations when an image is deployed and reject images that do not satisfy the enforcement policy."
+        },
+        {
+          "text": "Add another gVisor node pool without changing deployment policies.",
+          "explanation": "gVisor strengthens the running workload boundary. Adding more sandbox capacity does not enforce release approval for an image at admission."
+        },
+        {
+          "text": "Run vulnerability scans and leave all deployment decisions unenforced.",
+          "explanation": "Scans produce vulnerability information. Scanning alone does not block a deployment for lacking the required attestation."
+        }
+      ],
+      "answer": 1,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original reverse comparison from the GKE security discussion: this question asks for approved-image admission, while sandboxing addresses runtime isolation. A trusted image does not guarantee that arbitrary code later executed inside it is safe."
+      },
+      "docs": [
+        {
+          "title": "Binary Authorization enforcement",
+          "url": "https://docs.cloud.google.com/binary-authorization/docs/overview"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-12",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
       },
       "studyDay": 8,
       "conceptRefs": [
-        109
+        118
       ],
-      "topic": "Bring unmanaged identities under company control",
-      "question": "You need to add a group of new users to Cloud Identity. Some of the users already have existing Google accounts. You want to follow one of Google's recommended practices and avoid conflicting accounts. What should you do?",
+      "topic": "Informational launch stages versus disabling a role",
+      "question": "A custom IAM role is bound to a team. An administrator changes its launch stage from GA to ALPHA, expecting that change to stop the role from granting permissions during testing. The permissions remain effective. Which change is designed to disable this custom role while retaining its definition?",
       "options": [
         {
-          "text": "Invite the user to transfer their existing account",
-          "explanation": "For eligible consumer accounts using the verified company domain, invite the user to transfer the account. Acceptance converts it to a managed Cloud Identity or Workspace account and avoids creating a competing identity."
+          "text": "Set the launch stage to BETA.",
+          "explanation": "BETA conveys limited testing status. Like ALPHA and GA, it is informational and does not disable the role's permissions."
         },
         {
-          "text": "Invite the user to use an email alias to resolve the conflict",
-          "explanation": "An alias does not convert the existing consumer account into an organization-managed account. Renaming can separate personal data, but is not the offered managed-account transfer workflow."
+          "text": "Change the role description to say that access is suspended.",
+          "explanation": "A description is metadata for people reading the role definition. It does not change whether the binding grants access."
         },
         {
-          "text": "Tell the user that they must delete their existing account",
-          "explanation": "Deletion is unnecessary and can lose account data. The supported transfer process avoids demanding deletion of an eligible existing account."
+          "text": "Leave ALPHA selected and wait for its automatic expiration.",
+          "explanation": "ALPHA is not an expiring permission grant. Waiting does not turn an informational stage into a disabled role."
         },
         {
-          "text": "Tell the user to remove all personal email from the existing account",
-          "explanation": "Removing personal email is not the account-transfer process and does not by itself establish organizational management of the identity."
+          "text": "Set the launch stage to DISABLED.",
+          "explanation": "DISABLED is the functional launch stage that makes this custom role ineffective while retaining the definition and existing bindings."
+        }
+      ],
+      "answer": 3,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original role-stage boundary check. Disabling this role does not remove access supplied by other roles. ALPHA, BETA and GA do not automatically constrain runtime permissions."
+      },
+      "docs": [
+        {
+          "title": "Custom-role launch and disabled stages",
+          "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+        }
+      ]
+    },
+    {
+      "id": "v5-02",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 162,
+        "pages": [
+          108
+        ],
+        "printedAnswer": "C",
+        "verifiedAnswer": "C"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        119
+      ],
+      "topic": "Synchronize newly arriving local files",
+      "question": "You are working for a hospital that stores Its medical images in an on-premises data room. The hospital wants to use Cloud Storage for archival storage of these images. The hospital wants an automated process to upload any new medical images to Cloud Storage. You need to design and implement a solution. What should you do?",
+      "options": [
+        {
+          "text": "Deploy a Dataflow job from the batch template \"Datastore lo Cloud Storage\" Schedule the batch job on the desired interval",
+          "explanation": "This template reads Datastore data. The source here is a local directory of medical images, so that template does not upload the hospital files."
+        },
+        {
+          "text": "In the Cloud Console, go to Cloud Storage Upload the relevant images to the appropriate bucket",
+          "explanation": "A console upload handles selected files manually. It does not provide the recurring automated upload process requested for newly arriving images."
+        },
+        {
+          "text": "Create a script that uses the gsutil command line interface to synchronize the on-premises storage with Cloud Storage Schedule the script as a cron job",
+          "explanation": "A scheduled synchronization script compares the local source with the bucket and transfers new or changed files on subsequent runs. It supplies both file transfer and recurring execution."
+        },
+        {
+          "text": "Create a Pub/Sub topic, and enable a Cloud Storage trigger for the Pub/Sub topic. Create an application that sends all medical images to the Pub/Sub lope",
+          "explanation": "Cloud Storage notifications describe events in the bucket. They do not discover files in the on-premises directory or upload their contents; sending image data through Pub/Sub is not the offered file-sync workflow."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "legacy",
+        "text": "The PDF uses gsutil, which remains available but is no longer the recommended Storage CLI. For new work use gcloud storage rsync. Configure authenticated bucket access, recursive paths, scheduling and retry monitoring. Avoid deletion flags unless a mirror that deletes destination files is intended."
+      },
+      "docs": [
+        {
+          "title": "Current directory synchronization command",
+          "url": "https://docs.cloud.google.com/sdk/gcloud/reference/storage/rsync"
+        },
+        {
+          "title": "gsutil status and migration guidance",
+          "url": "https://docs.cloud.google.com/storage/docs/gsutil"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-09",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        100
+      ],
+      "topic": "A support case and an access approval are different actions",
+      "question": "An organization has Access Approval configured for a supported service. An engineer opens a support case, and Google support later submits an access request that requires customer approval. What should an authorized approver review before allowing the requested access?",
+      "options": [
+        {
+          "text": "The access request in Access Approval; opening the support case did not itself approve this request.",
+          "explanation": "Access Approval provides a separate decision about Google personnel access. An authorized approver reviews the request rather than treating the initial help request as approval."
+        },
+        {
+          "text": "Only the support case number, because every case automatically approves all later access requests.",
+          "explanation": "A request for assistance is not automatic authorization for every later access request. The scenario explicitly says this access requires customer approval."
+        },
+        {
+          "text": "The customer application's runtime service account key, which must be shared with support.",
+          "explanation": "The approval workflow does not require sending your application's private service-account key to support. Credentials and approval decisions are separate."
+        },
+        {
+          "text": "An IAM Role Administrator grant to all support personnel, replacing request-by-request approval.",
+          "explanation": "IAM role administration is not the Access Approval workflow. A broad role grant does not replace reviewing the pending access request."
         }
       ],
       "answer": 0,
       "reviewNote": {
-        "kind": "clarification",
-        "text": "This applies to eligible unmanaged accounts whose primary email uses your verified domain. A personal Gmail account cannot simply be transferred into your company domain this way. Administrators use the unmanaged-user transfer tool and the user must consent. Resolve these identities before provisioning conflicting managed accounts or synchronizing the directory."
+        "kind": "original",
+        "text": "Original process question from the SRE/support discussion. Access Approval has documented service coverage and exceptions; the stem explicitly concerns a request that requires approval, not an unconditional claim about every Google access."
       },
       "docs": [
         {
-          "title": "Migrate consumer accounts",
-          "url": "https://docs.cloud.google.com/architecture/identity/migrating-consumer-accounts"
-        },
-        {
-          "title": "Assess existing user accounts",
-          "url": "https://docs.cloud.google.com/architecture/identity/assessing-existing-user-accounts"
+          "title": "Access Approval overview and scope",
+          "url": "https://docs.cloud.google.com/assured-workloads/access-approval/docs/overview"
         }
       ]
     },
@@ -466,6 +424,330 @@
         {
           "title": "Role scope and inheritance",
           "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-15",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        119
+      ],
+      "topic": "Storage suitability versus data-type capability",
+      "question": "A document application stores large PDF files and keeps searchable ownership and status records in Cloud SQL for PostgreSQL. The developer argues that Cloud SQL cannot represent JSON because it is a relational database. Which design statement is correct?",
+      "options": [
+        {
+          "text": "All PDF bytes and metadata must be moved into Knowledge Catalog.",
+          "explanation": "A catalog describes assets; it is not the application's object store or transactional database. This would confuse metadata discovery with storage."
+        },
+        {
+          "text": "Store large files as Cloud Storage objects and their metadata in the database; relational engines can also support JSON types.",
+          "explanation": "Object storage suits large files, while the database manages searchable records and object references. PostgreSQL also has JSON support; relational does not mean JSON is impossible."
+        },
+        {
+          "text": "Cloud SQL can store only numbers, so both text metadata and files require Spanner.",
+          "explanation": "Cloud SQL engines support text and other data types. Spanner is not required merely to represent text metadata."
+        },
+        {
+          "text": "A database that supports JSON must also be the cheapest place to store every large binary file.",
+          "explanation": "Having a supported data type establishes capability, not the best cost and operational fit for large files. Workload requirements still govern the storage choice."
+        }
+      ],
+      "answer": 1,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original question from the structured/semi-structured/unstructured data discussion. Cloud SQL for PostgreSQL supports JSON/JSONB; Spanner GoogleSQL supports JSON/BYTES. File size, access patterns and database limits matter even when a type can represent the content."
+      },
+      "docs": [
+        {
+          "title": "Cloud Storage objects",
+          "url": "https://docs.cloud.google.com/storage/docs/introduction"
+        },
+        {
+          "title": "Spanner GoogleSQL data types",
+          "url": "https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types"
+        },
+        {
+          "title": "Cloud SQL for PostgreSQL features",
+          "url": "https://docs.cloud.google.com/sql/docs/postgres/features"
+        },
+        {
+          "title": "PostgreSQL JSON and JSONB types",
+          "url": "https://www.postgresql.org/docs/current/datatype-json.html"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-03",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        96
+      ],
+      "topic": "What a custom query quota measures",
+      "question": "A BigQuery team uses on-demand analysis pricing. It configures a custom daily query quota for each user and explains the setting as a safeguard against expensive analysis. Which quantity is the quota intended to limit?",
+      "options": [
+        {
+          "text": "The number of SQL statements a user submits each day.",
+          "explanation": "Queries can scan very different amounts of data. The custom daily query quota is a processing-volume control rather than a fixed query-count limit."
+        },
+        {
+          "text": "The number of rows returned to the user each day.",
+          "explanation": "The result size can be small even when a query processes a large table. Returned row counts do not define this quota."
+        },
+        {
+          "text": "The size of all tables owned by the user.",
+          "explanation": "Table storage is a separate consumption measure. A custom query quota does not set a limit on the total data a user owns."
+        },
+        {
+          "text": "The amount of data processed by the user's queries each day.",
+          "explanation": "The daily query control limits data processing volume at the configured user or project scope. This relates to the consumption charged under on-demand analysis."
+        }
+      ],
+      "answer": 3,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original clarification of the Day 7 cost-control discussion. Custom quotas are approximate safeguards, not a strict byte-perfect or monetary spending cap. Capacity-based pricing is a separate model."
+      },
+      "docs": [
+        {
+          "title": "Custom daily query quotas",
+          "url": "https://docs.cloud.google.com/bigquery/docs/custom-quotas"
+        }
+      ]
+    },
+    {
+      "id": "v5-08",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 184,
+        "pages": [
+          118
+        ],
+        "printedAnswer": "A",
+        "verifiedAnswer": "A"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        109
+      ],
+      "topic": "Bring unmanaged identities under company control",
+      "question": "You need to add a group of new users to Cloud Identity. Some of the users already have existing Google accounts. You want to follow one of Google's recommended practices and avoid conflicting accounts. What should you do?",
+      "options": [
+        {
+          "text": "Invite the user to transfer their existing account",
+          "explanation": "For eligible consumer accounts using the verified company domain, invite the user to transfer the account. Acceptance converts it to a managed Cloud Identity or Workspace account and avoids creating a competing identity."
+        },
+        {
+          "text": "Invite the user to use an email alias to resolve the conflict",
+          "explanation": "An alias does not convert the existing consumer account into an organization-managed account. Renaming can separate personal data, but is not the offered managed-account transfer workflow."
+        },
+        {
+          "text": "Tell the user that they must delete their existing account",
+          "explanation": "Deletion is unnecessary and can lose account data. The supported transfer process avoids demanding deletion of an eligible existing account."
+        },
+        {
+          "text": "Tell the user to remove all personal email from the existing account",
+          "explanation": "Removing personal email is not the account-transfer process and does not by itself establish organizational management of the identity."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "This applies to eligible unmanaged accounts whose primary email uses your verified domain. A personal Gmail account cannot simply be transferred into your company domain this way. Administrators use the unmanaged-user transfer tool and the user must consent. Resolve these identities before provisioning conflicting managed accounts or synchronizing the directory."
+      },
+      "docs": [
+        {
+          "title": "Migrate consumer accounts",
+          "url": "https://docs.cloud.google.com/architecture/identity/migrating-consumer-accounts"
+        },
+        {
+          "title": "Assess existing user accounts",
+          "url": "https://docs.cloud.google.com/architecture/identity/assessing-existing-user-accounts"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-11",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        121
+      ],
+      "topic": "Existing disks versus future auto-deletion",
+      "question": "A stateless MIG previously left behind a detached boot disk named worker-7. The group now uses a new template with autoDelete=true for newly created boot disks. Creation of a new worker-7 still fails because that old disk exists. Why did the new template not remove the conflict?",
+      "options": [
+        {
+          "text": "A VM and its own boot disk must always have different names.",
+          "explanation": "A VM and its own newly created boot disk commonly have the same name. The conflict is an existing separate disk, not that normal naming convention."
+        },
+        {
+          "text": "A template's new auto-delete setting does not retroactively delete an already detached disk.",
+          "explanation": "The template describes new instances and disk behavior. Changing it does not retroactively delete an old detached disk that already occupies the required name."
+        },
+        {
+          "text": "autoDelete=true only works for disks exported to Cloud Storage.",
+          "explanation": "autoDelete is an attached disk lifecycle setting. Exporting data to Cloud Storage is not a prerequisite for that setting."
+        },
+        {
+          "text": "The MIG target size automatically renames every old disk when a template changes.",
+          "explanation": "Target size controls desired instance count. A template change does not automatically rename old detached disk resources."
+        }
+      ],
+      "answer": 1,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original follow-up to the MIG discussion. Investigate and preserve needed data before removing a real conflicting disk. Instance templates are immutable; create a replacement template for changed settings, and separately handle existing resources."
+      },
+      "docs": [
+        {
+          "title": "Boot disk already exists",
+          "url": "https://docs.cloud.google.com/compute/docs/troubleshooting/troubleshooting-migs"
+        },
+        {
+          "title": "Instance templates",
+          "url": "https://docs.cloud.google.com/compute/docs/instance-templates"
+        }
+      ]
+    },
+    {
+      "id": "v5-01",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 151,
+        "pages": [
+          101
+        ],
+        "printedAnswer": "A",
+        "verifiedAnswer": "A"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        87
+      ],
+      "topic": "Restrict outbound ports",
+      "question": "You are working with a user to set up an application in a new VPC behind a firewall. The user is concerned about data egress. You want to configure the fewest open egress ports. What should you do?",
+      "options": [
+        {
+          "text": "Set up a low-priority (65534) rule that blocks all egress and a high-priority rule (1000) that allows only the appropriate ports.",
+          "explanation": "A deny-all egress rule at 65534 overrides the implied allow at 65535. The narrower allow at 1000 wins for the required ports, leaving other outbound connections blocked."
+        },
+        {
+          "text": "Set up a high-priority (1000) rule that pairs both ingress and egress ports.",
+          "explanation": "A VPC firewall rule has one direction. Pairing ingress and egress in one rule does not define the required outbound default-deny policy."
+        },
+        {
+          "text": "Set up a high-priority (1000) rule that blocks all egress and a low-priority (65534) rule that allows only the appropriate ports.",
+          "explanation": "The deny at 1000 wins before the allow at 65534 is reached. This blocks even the ports that the application needs."
+        },
+        {
+          "text": "Set up a high-priority (1000) rule to allow the appropriate ports.",
+          "explanation": "Adding an allow does not remove the implied allow-all egress rule. Other outbound ports would remain available."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "The port-control task is outbound here. Lower numeric priorities take precedence. Stateful response traffic and always-allowed traffic are separate firewall behaviors; these rules govern new connections subject to VPC firewall evaluation."
+      },
+      "docs": [
+        {
+          "title": "VPC firewall rule direction, priority and implied rules",
+          "url": "https://docs.cloud.google.com/firewall/docs/firewalls"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-02",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        93
+      ],
+      "topic": "Catalog metadata versus stored business records",
+      "question": "A data steward adds ownership information and business descriptions to a Knowledge Catalog entry for a BigQuery table. No query or data update is run. What has this action changed?",
+      "options": [
+        {
+          "text": "The catalog metadata describing the table; its business records remain in BigQuery.",
+          "explanation": "Ownership context and descriptions are metadata about a data asset. Catalog enrichment does not itself move or rewrite the underlying table records."
+        },
+        {
+          "text": "The customer rows in BigQuery, which are rewritten using the new descriptions.",
+          "explanation": "Updating a catalog description is not a SQL data modification. It does not replace customer values in the referenced BigQuery table."
+        },
+        {
+          "text": "The table storage location, which moves from BigQuery to Knowledge Catalog.",
+          "explanation": "A catalog provides discovery and context about data in its source systems. Editing an entry does not migrate the table into catalog storage."
+        },
+        {
+          "text": "The IAM grants on the table, which automatically follow the named business owner.",
+          "explanation": "A descriptive owner field is not an IAM policy binding. Access must still be granted through the appropriate authorization controls."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original question from the metadata discussion. Knowledge Catalog is the current name used in this review; older questions may refer to Data Catalog or Dataplex Universal Catalog."
+      },
+      "docs": [
+        {
+          "title": "Knowledge Catalog metadata lifecycle",
+          "url": "https://docs.cloud.google.com/knowledge-catalog/docs/introduction"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-18",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        116
+      ],
+      "topic": "Separate query execution permission from table reading",
+      "question": "A service account already has BigQuery Data Viewer on the required dataset in project customer-data. It submits a query job in project query-runner and receives an error for missing bigquery.jobs.create in query-runner. Which additional grant directly addresses the stated error with the narrowest suitable predefined role?",
+      "options": [
+        {
+          "text": "BigQuery Data Viewer on query-runner only.",
+          "explanation": "Data Viewer grants data-reading capabilities. It does not supply the project-level permission to create query jobs."
+        },
+        {
+          "text": "Project Owner on customer-data.",
+          "explanation": "Owner on the data project is broad and does not target the missing job-creation permission in query-runner."
+        },
+        {
+          "text": "BigQuery Job User on query-runner.",
+          "explanation": "BigQuery Job User includes job creation at the execution project. It complements the existing dataset read grant without adding data administration."
+        },
+        {
+          "text": "BigQuery Data Owner on the dataset in customer-data.",
+          "explanation": "Data Owner would unnecessarily broaden dataset control. It does not target the named job-creation permission on the execution project."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original diagnosis from the cross-project grant discussion. Permissions are granted to the principal on the relevant resource: reading the dataset and creating the query job are separate checks."
+      },
+      "docs": [
+        {
+          "title": "Permissions required to run query jobs",
+          "url": "https://docs.cloud.google.com/bigquery/docs/running-queries"
         }
       ]
     },
@@ -525,6 +807,424 @@
       ]
     },
     {
+      "id": "v5-discussion-07",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        101
+      ],
+      "topic": "Limits of VM deletion protection",
+      "question": "A standalone Compute Engine VM has deletion protection enabled. A teammate still has permission to stop it and successfully stops the VM through the API. The team expected deletion protection to prevent this downtime. What explains the result?",
+      "options": [
+        {
+          "text": "Deletion protection only works when the VM also uses sole-tenant hardware.",
+          "explanation": "Deletion protection does not require sole-tenant hardware. Dedicated hardware would not remove a teammate's authorization to stop the VM."
+        },
+        {
+          "text": "Deletion protection blocks deletion, but it does not block an authorized stop operation.",
+          "explanation": "Compute Engine documents stopping, resetting and suspending among the operations deletion protection does not prevent. IAM must control those operations separately."
+        },
+        {
+          "text": "Enabling deletion protection automatically revokes all stop permissions after the next restart.",
+          "explanation": "The setting is not an IAM role editor and does not automatically revoke stop permissions, immediately or after a restart."
+        },
+        {
+          "text": "The successful stop proves that deletion protection was disabled before the request.",
+          "explanation": "A stop can succeed while deletion protection remains enabled. It is not evidence that someone first disabled that protection."
+        }
+      ],
+      "answer": 1,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original boundary check from the accidental-downtime discussion. Protecting against deletion is useful, but does not guarantee application availability or prevent every authorized disruptive action."
+      },
+      "docs": [
+        {
+          "title": "Deletion protection specifications",
+          "url": "https://docs.cloud.google.com/compute/docs/instances/preventing-accidental-vm-deletion"
+        }
+      ]
+    },
+    {
+      "id": "v5-05",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 169,
+        "pages": [
+          112
+        ],
+        "printedAnswer": "C",
+        "verifiedAnswer": "C"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        91
+      ],
+      "topic": "HA hybrid routing and failover capacity",
+      "question": "You have been asked to create robust Virtual Private Network (VPN) connectivity between a new Virtual Private Cloud (VPC) and a remote site. Key requirements include dynamic routing, a shared address space of 10.19.0.1/22, and no overprovisioning of tunnels during a failover event. You want to follow Google-recommended practices to set up a high availability Cloud VPN. What should you do?",
+      "options": [
+        {
+          "text": "Use a custom mode VPC network, configure static routes, and use active/passive routing",
+          "explanation": "A custom network lets you choose address ranges, but static routes do not meet the explicit dynamic-routing requirement. HA VPN requires BGP."
+        },
+        {
+          "text": "Use an automatic mode VPC network, configure static routes, and use active/active routing",
+          "explanation": "Static routes fail the dynamic-routing requirement. Active-active operation also makes combined normal capacity larger than the capacity after one tunnel fails."
+        },
+        {
+          "text": "Use a custom mode VPC network use Cloud Router border gateway protocol (86P) routes, and use active/passive routing",
+          "explanation": "Custom mode supports deliberate subnet planning. Cloud Router supplies dynamic BGP routes, while an active-passive pair preserves the same usable one-tunnel bandwidth after failover."
+        },
+        {
+          "text": "Use an automatic mode VPC network, use Cloud Router border gateway protocol (BGP) routes and configure policy-based routing",
+          "explanation": "HA VPN uses dynamic BGP routing with broad traffic selectors, rather than the Classic VPN policy-based configuration offered here. Automatic-mode subnet allocation also does not express the requested custom address plan."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "source-typo",
+        "text": "The source prints 86P where BGP is intended and writes an address within a /22 rather than its canonical network base. Preserve the source text; plan valid non-overlapping local and remote subnets (10.19.0.1 belongs to 10.19.0.0/22). Identical overlapping subnets on both sides are not supported by this choice. Active-passive means both tunnels exist, with route priorities choosing the preferred path; failover can still lose packets temporarily."
+      },
+      "docs": [
+        {
+          "title": "HA VPN topologies and active-passive routing",
+          "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/topologies"
+        },
+        {
+          "title": "VPN networks and routing requirements",
+          "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/choosing-networks-routing"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-13",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        118
+      ],
+      "topic": "Permission compatibility and role maturity are separate",
+      "question": "A production review finds a permission whose custom-role support level is TESTING. The custom role containing it is labeled GA. The reviewer requires every permission to be fully supported for custom roles. Which statement is accurate?",
+      "options": [
+        {
+          "text": "The GA role label does not change the permission's TESTING support level; the permission selection still needs review.",
+          "explanation": "Google assigns support levels to individual permissions. A team-assigned role launch stage is a separate maturity label and cannot promote permission compatibility."
+        },
+        {
+          "text": "Setting the role to GA automatically promotes every included permission to SUPPORTED.",
+          "explanation": "GA does not override the support levels Google assigns to permissions. It is not a conversion mechanism for TESTING permissions."
+        },
+        {
+          "text": "The TESTING support level only refers to the company's paid support plan.",
+          "explanation": "The level describes a permission's compatibility with custom roles. It is not a customer service subscription or support entitlement."
+        },
+        {
+          "text": "Changing the role to BETA makes the TESTING permission production-supported.",
+          "explanation": "BETA changes the role's informational label. It does not make a permission fully supported for custom-role use."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original distinction from the support-level discussion. TESTING permissions can be included but may behave unexpectedly and are not recommended for production. Marking a role GA does not validate its permission set."
+      },
+      "docs": [
+        {
+          "title": "Permission support levels",
+          "url": "https://docs.cloud.google.com/iam/docs/custom-roles-permissions-support"
+        },
+        {
+          "title": "Role launch stages",
+          "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-08",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        103
+      ],
+      "topic": "CLI installation method determines component management",
+      "question": "A developer installed the Google Cloud CLI on Ubuntu by extracting Google's downloaded archive. It was not installed using APT or YUM, and its component manager is enabled. The developer wants the Datastore emulator. Which command uses this installation's component manager?",
+      "options": [
+        {
+          "text": "gcloud datastore export gs://example-backups",
+          "explanation": "This exports a cloud database to a Storage destination. It does not install a local emulator component in the CLI."
+        },
+        {
+          "text": "gcloud datastore indexes create index.yaml",
+          "explanation": "This creates database indexes from a definition file. It does not download or install the emulator runtime."
+        },
+        {
+          "text": "gcloud config configurations create emulator",
+          "explanation": "This creates a saved CLI settings profile. A profile changes defaults and does not install additional software."
+        },
+        {
+          "text": "gcloud components install cloud-datastore-emulator",
+          "explanation": "This asks the enabled gcloud component manager to install the Datastore emulator component for the archive-based CLI installation."
+        }
+      ],
+      "answer": 3,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original reversal of the package-repository question: Ubuntu alone does not select APT. The installation method matters. APT/YUM-managed CLI installations use their package manager for additional packages."
+      },
+      "docs": [
+        {
+          "title": "CLI component installation methods",
+          "url": "https://docs.cloud.google.com/sdk/docs/components"
+        },
+        {
+          "title": "Datastore emulator installation",
+          "url": "https://docs.cloud.google.com/datastore/docs/tools/datastore-emulator"
+        }
+      ]
+    },
+    {
+      "id": "v5-06",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 183,
+        "pages": [
+          118
+        ],
+        "printedAnswer": "B",
+        "verifiedAnswer": "B"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        122
+      ],
+      "topic": "Managed Marketplace database versus self-hosting",
+      "question": "You are creating an application that will run on Google Kubernetes Engine. You have identified MongoDB as the most suitable database system for your application and want to deploy a managed MongoDB environment that provides a support SL A. What should you do?",
+      "options": [
+        {
+          "text": "Create a Cloud Bigtable cluster and use the HBase API",
+          "explanation": "Bigtable is a different database and its HBase API is not a managed MongoDB deployment. It does not meet the specified database choice."
+        },
+        {
+          "text": "Deploy MongoDB Alias from the Google Cloud Marketplace",
+          "explanation": "The source means MongoDB Atlas, the managed database available through Marketplace. Choose a deployment and support plan whose availability and support terms meet the requirement."
+        },
+        {
+          "text": "Download a MongoDB installation package and run it on Compute Engine instances",
+          "explanation": "Installing MongoDB on a VM leaves database operations and support arrangements with your team. A VM infrastructure SLA does not turn the database into a managed MongoDB service."
+        },
+        {
+          "text": "Download a MongoDB installation package, and run it on a Managed Instance Group",
+          "explanation": "A managed instance group manages VM instances, not MongoDB database operations, replication safety or vendor support. Installing the database there does not supply the requested managed service."
+        }
+      ],
+      "answer": 1,
+      "reviewNote": {
+        "kind": "source-typo",
+        "text": "The PDF prints MongoDB Alias for Atlas and splits SLA across a line break. The question is retained with that wording. Google distinguishes managed Atlas from Marketplace Community Edition and self-hosted installations. A support or availability commitment depends on the selected Atlas tier and contract; Marketplace procurement alone is not an SLA."
+      },
+      "docs": [
+        {
+          "title": "Google Cloud: managed Atlas versus Community Edition",
+          "url": "https://cloud.google.com/blog/topics/partners/mongodb-atlas-or-community-edition-pros-and-cons"
+        },
+        {
+          "title": "Google Cloud: Atlas Marketplace integration",
+          "url": "https://cloud.google.com/blog/topics/partners/mongodb-expands-partnership-with-google-cloud"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-16",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        110
+      ],
+      "topic": "Enabling a management API does not connect application networks",
+      "question": "Development and production use separate unconnected VPC networks. An administrator enables the Compute Engine API and Cloud SQL Admin API in both projects but creates no peering, VPN, Shared VPC attachment or other network connection. What does enabling these APIs mean for routes between the two VPC networks?",
+      "options": [
+        {
+          "text": "It automatically peers the VPCs so that the services can be managed.",
+          "explanation": "API enablement does not create a VPC Network Peering relationship. A network connection requires its own explicit configuration."
+        },
+        {
+          "text": "It merges both networks because the projects use the same API names.",
+          "explanation": "Service APIs can be used by many independent projects. Matching API names do not merge their networks."
+        },
+        {
+          "text": "It replaces the route tables with firewall rules.",
+          "explanation": "Routes and firewall rules perform different functions. Enabling an API does not replace one with the other."
+        },
+        {
+          "text": "It permits service management requests but does not itself create routes connecting the VPC networks.",
+          "explanation": "These APIs manage resources. Enabling them does not itself provide a data-plane path between otherwise separate VPC networks."
+        }
+      ],
+      "answer": 3,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original control-plane versus network-path clarification from the isolation discussion. Effective connectivity still depends on actual routes, attachments, firewall rules and service configuration; enabling the same products is not a network attachment."
+      },
+      "docs": [
+        {
+          "title": "Compute Engine management API",
+          "url": "https://docs.cloud.google.com/compute/docs/api/how-tos/api-requests-responses"
+        },
+        {
+          "title": "VPC networks and connections",
+          "url": "https://docs.cloud.google.com/vpc/docs/vpc"
+        }
+      ]
+    },
+    {
+      "id": "v5-03",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 158,
+        "pages": [
+          105,
+          106
+        ],
+        "printedAnswer": "C",
+        "verifiedAnswer": "C"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        102
+      ],
+      "topic": "Keep production permissions explicit",
+      "question": "Your company uses a large number of Google Cloud services centralized in a single project. All teams have specific projects for testing and development. The DevOps team needs access to all of the production services in order to perform their job. You want to prevent Google Cloud product changes from broadening their permissions in the future. You want to follow Google-recommended practices. What should you do?",
+      "options": [
+        {
+          "text": "Grant all members of the DevOps team the role of Project Editor on the organization level.",
+          "explanation": "An organization-level Editor grant reaches well beyond the production project. Its Google-managed permission bundle also fails the requirement to prevent future automatic expansion."
+        },
+        {
+          "text": "Grant all members of the DevOps team the role of Project Editor on the production project.",
+          "explanation": "The project scope is narrower, but Editor remains a broad basic role. Its permission bundle is managed by Google rather than fixed by your explicit custom definition."
+        },
+        {
+          "text": "Create a custom role that combines the required permissions. Grant the DevOps team the custom role on the production project.",
+          "explanation": "A project-scoped custom role lets the team enumerate the required production permissions. Google does not automatically add new service permissions to that custom role."
+        },
+        {
+          "text": "Create a custom role that combines the required permissions. Grant the DevOps team the custom role on the organization level.",
+          "explanation": "The explicit permission list helps, but granting it at the organization level extends access to descendant projects, including environments outside the stated production scope."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "This question adds a future-permission constraint to custom-role design. Custom roles require maintenance and do not override other existing grants. Usually prefer suitable predefined roles; the explicit requirement here justifies maintaining a custom role."
+      },
+      "docs": [
+        {
+          "title": "Choose a role type",
+          "url": "https://docs.cloud.google.com/iam/docs/choose-role-type"
+        },
+        {
+          "title": "Roles and custom-role scope",
+          "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-05",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        94
+      ],
+      "topic": "Per-node fit versus aggregate cluster capacity",
+      "question": "A GKE Standard cluster has three schedulable nodes. Each node has exactly 2 allocatable CPUs free, and memory is sufficient. A Pod requesting 3 CPUs remains Pending. Its events report insufficient CPU, and there are no other placement restrictions. Why is the 6-CPU cluster total insufficient for this Pod?",
+      "options": [
+        {
+          "text": "A Pod's CPU request must fit on one node; free CPU on separate nodes cannot be combined for that Pod.",
+          "explanation": "The scheduler places a Pod on one node. None of these nodes can satisfy its 3-CPU request, even though the sum across nodes is larger."
+        },
+        {
+          "text": "A single node pool is limited to one node regardless of the displayed node count.",
+          "explanation": "A node pool can contain multiple nodes. The stated three nodes are real scheduling targets; the issue is each node's available capacity."
+        },
+        {
+          "text": "A Pending Pod can only request CPU after its container starts.",
+          "explanation": "Resource requests participate in scheduling before the container starts. They are not postponed until the application is already running."
+        },
+        {
+          "text": "The scheduler must divide every Pod equally across all available nodes.",
+          "explanation": "Kubernetes does not spread one Pod's CPU allocation across multiple nodes. Separate replicas can be placed on separate nodes."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original constrained follow-up to the Pending-Pod discussion. Unlike Pending status alone, the explicit events and per-node capacities establish this cause; adding more equally small nodes would not make this one Pod fit."
+      },
+      "docs": [
+        {
+          "title": "Insufficient resources and unschedulable Pods",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/deployed-workloads"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-19",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        115
+      ],
+      "topic": "Project shutdown is a deletion workflow",
+      "question": "An operator clicks Shut down for a Google Cloud project and confirms its project ID. The operator believed this was a temporary pause that would preserve all services indefinitely. Which description of the project action is accurate?",
+      "options": [
+        {
+          "text": "Only its Compute Engine VMs are stopped; other services are unaffected.",
+          "explanation": "Project shutdown is a project-wide deletion workflow. It is not simply the equivalent of stopping the project's VMs."
+        },
+        {
+          "text": "The project enters the deletion workflow with a limited recovery period; this is not an indefinite pause.",
+          "explanation": "The project is marked for deletion and has a documented recovery window. This is fundamentally different from pausing resources indefinitely."
+        },
+        {
+          "text": "All resources remain running and billable until the operator clicks a separate Delete button.",
+          "explanation": "Confirmation initiates shutdown; a second universal Delete action is not required to begin that workflow. Billing and resource behavior must be reviewed separately."
+        },
+        {
+          "text": "Only API access is disabled, and enabling an API always restores every resource.",
+          "explanation": "Re-enabling an API is not project restoration and does not guarantee recovery of all resources after shutdown."
+        }
+      ],
+      "answer": 1,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original meaning-and-consequence question from the shutdown discussion. The documented project recovery period is 30 days, but individual service recovery has limitations and billing may need relinking; do not treat shutdown as a guaranteed reversible cost pause."
+      },
+      "docs": [
+        {
+          "title": "Project shutdown and restoration",
+          "url": "https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects"
+        }
+      ]
+    },
+    {
       "id": "v5-11",
       "source": {
         "file": "GCPACE 2.pdf",
@@ -577,6 +1277,132 @@
         {
           "title": "Alert on log-based metrics",
           "url": "https://docs.cloud.google.com/logging/docs/logs-based-metrics/charts-and-alerts"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-10",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        124
+      ],
+      "topic": "Use managed Spanner autoscaling when custom code is unwanted",
+      "question": "A supported Spanner instance has a predictable daytime peak, but the actual peak size varies. The team wants capacity to follow CPU and storage utilization within configured minimum and maximum limits, and wants to maintain no polling job or webhook function. What should it configure?",
+      "options": [
+        {
+          "text": "An email alert that asks an engineer to resize the instance.",
+          "explanation": "An email notification leaves the capacity change to a person. It does not supply the requested automatic response."
+        },
+        {
+          "text": "A custom cron process that checks metrics and calls the resize API.",
+          "explanation": "A polling process can automate scaling, but the team explicitly wants to avoid maintaining that custom job."
+        },
+        {
+          "text": "The Spanner managed autoscaler with utilization targets and capacity limits.",
+          "explanation": "The managed autoscaler adjusts supported instance capacity using utilization targets and configured bounds without a customer-maintained resize function or poller."
+        },
+        {
+          "text": "A fixed node count, because predictable traffic cannot be autoscaled.",
+          "explanation": "Predictability does not prevent automatic scaling. A fixed allocation would not track the actual utilization changes requested here."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original clarification of the ambiguous schedule-versus-alert discussion. Predictable traffic alone does not require alerts. The explicit no-custom-code constraint distinguishes the native managed option here; validate supported instance configurations and scaling limits."
+      },
+      "docs": [
+        {
+          "title": "Spanner managed autoscaler",
+          "url": "https://docs.cloud.google.com/spanner/docs/managed-autoscaler"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-01",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 7 discussion"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        91
+      ],
+      "topic": "Private addresses versus a private transport path",
+      "question": "A company needs a 10-Gbps physical connection from its data center to Google Cloud. It already has routers at a supported colocation facility, and policy forbids carrying the connection over the public internet. Which option meets these transport requirements?",
+      "options": [
+        {
+          "text": "VPC Network Peering directly to the data center LAN.",
+          "explanation": "VPC Network Peering connects Google Cloud VPC networks. An on-premises LAN cannot be attached directly as the other peered VPC."
+        },
+        {
+          "text": "An HA VPN connection over the public internet using private workload addresses.",
+          "explanation": "Private workload addresses do not make the VPN transport a dedicated physical connection. The public-internet path explicitly violates this scenario."
+        },
+        {
+          "text": "Dedicated Interconnect with the required VLAN attachment and routing.",
+          "explanation": "Dedicated Interconnect supplies physical connectivity at a supported facility. VLAN attachments and routing connect that transport to the intended VPC."
+        },
+        {
+          "text": "Shared VPC with the data center configured as a service project.",
+          "explanation": "Shared VPC shares a Google Cloud host network with service projects. It does not create a physical link from an on-premises LAN."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original follow-up to the VPN/Interconnect discussion. Private IP addresses alone do not pick a transport; the added physical-link and no-public-internet requirements make this choice specific. Redundancy and encryption must be designed separately."
+      },
+      "docs": [
+        {
+          "title": "Choose a connectivity product",
+          "url": "https://docs.cloud.google.com/network-connectivity/docs/how-to/choose-product"
+        }
+      ]
+    },
+    {
+      "id": "v5-discussion-14",
+      "source": {
+        "kind": "discussion-original",
+        "title": "Original practice based on Day 8 discussion"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        117
+      ],
+      "topic": "Automation using your credentials is still user-driven activity",
+      "question": "A company's deployment script authenticates as its own service account and calls the Compute Engine API to create a VM. No Google-managed autoscaler initiated the request. Which audit-log category records this resource-configuration action?",
+      "options": [
+        {
+          "text": "Data Access, because every service-account operation reads customer data.",
+          "explanation": "The identity type does not turn a VM creation request into a data read. This operation changes resource configuration."
+        },
+        {
+          "text": "System Event, because no person clicked a console button.",
+          "explanation": "A company script is not the same as a Google-managed system action. Absence of a console click does not make the event a System Event."
+        },
+        {
+          "text": "Admin Activity, because the company's principal initiated a configuration-changing API call.",
+          "explanation": "Admin Activity covers user-driven configuration changes, including calls made by a customer's automation through a service account."
+        },
+        {
+          "text": "Policy Denied, because automation is never allowed to create VMs.",
+          "explanation": "The stem does not describe a denied operation. A properly authorized deployment script can create a VM."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "original",
+        "text": "Original classification question from the Admin Activity versus System Event discussion. Service account does not mean Google system; examine the initiator and operation."
+      },
+      "docs": [
+        {
+          "title": "Cloud Audit Logs categories",
+          "url": "https://docs.cloud.google.com/logging/docs/audit"
         }
       ]
     }

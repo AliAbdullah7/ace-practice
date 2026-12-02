@@ -97,5 +97,31 @@
       "printedAnswer": "A",
       "sha256": "a1c8efd66b87c003fc2d1868399ab4f80289925620d0528490c5033d9040ee47"
     }
-  ]
+  ],
+  "originalQuestionOrder": [
+    "v5-01",
+    "v5-02",
+    "v5-03",
+    "v5-04",
+    "v5-05",
+    "v5-06",
+    "v5-07",
+    "v5-08",
+    "v5-09",
+    "v5-10",
+    "v5-11"
+  ],
+  "preservedPDFQuestionSha256": {
+    "v5-01": "6d08ddb26fe5c3b70b98872ce7f401e30c9534157f5b53bc37ee23559672b4dc",
+    "v5-02": "3dadb92ece851a943c8609cd0f5b9f94f29c5219dd9f7af3c12e4cce187da845",
+    "v5-03": "f5df708a97ca611da1f8bd902ae37745e0a3b556c7123fcc0f62e26e30070991",
+    "v5-04": "da3cbd6c7a5fed361a0044b1aadc80489f1efa7600af8cabf5c5e3ff32d9f387",
+    "v5-05": "cd6d6f6bb84c7824f71680afee9c62cd1d1352eb966ebfdaa59c899f1d0ce3d3",
+    "v5-06": "7b3f5f8e5f9cc2cf02124c0352db1369807656d70f505c7dbafa8330d377fc1c",
+    "v5-07": "0c976e55e870b8494a3a8b994053e88d652b7cbe1b9f21752e822c253d150246",
+    "v5-08": "ceaedfc1de7a40740eaeabdb7edd967bbff59c21476ed373c96894ccd6502932",
+    "v5-09": "ea132ea0447e1264842739acb10917b7b05c8367a2dc767439ae0994114a37f9",
+    "v5-10": "1c22a4bf0fc019e8e65a7ce13378943c8e559f50e9ecf683d62310a96e5a1eb6",
+    "v5-11": "3a575b63f66337a027543faafaf8f1e5b207863ae8878614e4877dcbaf384964"
+  }
 }

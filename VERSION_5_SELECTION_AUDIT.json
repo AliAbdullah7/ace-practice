@@ -18,11 +18,11 @@
     "mockReviewSha256": "02c5f3d819e8da02c18ecd471cc338b95df569835671298a3535848a1901a086"
   },
   "target": 30,
-  "selected": 11,
-  "shortfall": 19,
+  "selected": 30,
+  "shortfall": 0,
   "dayDistribution": {
-    "7": 6,
-    "8": 5
+    "7": 15,
+    "8": 15
   },
   "summary": {
     "mock-repeat": 92,
@@ -2485,6 +2485,319 @@
       "comparisonRefs": [
         "V4 prior exclusion review"
       ]
+    }
+  ],
+  "pdfSelection": {
+    "selected": 11,
+    "shortfall": 19,
+    "dayDistribution": {
+      "7": 6,
+      "8": 5
+    }
+  },
+  "composition": {
+    "pdfExcerpts": 11,
+    "discussionOriginals": 19
+  },
+  "contentVersion": "ace-v5-2026-12-02-expanded",
+  "questionOrder": [
+    "v5-discussion-06",
+    "v5-04",
+    "v5-discussion-17",
+    "v5-07",
+    "v5-discussion-04",
+    "v5-discussion-12",
+    "v5-02",
+    "v5-discussion-09",
+    "v5-09",
+    "v5-discussion-15",
+    "v5-discussion-03",
+    "v5-08",
+    "v5-discussion-11",
+    "v5-01",
+    "v5-discussion-02",
+    "v5-discussion-18",
+    "v5-10",
+    "v5-discussion-07",
+    "v5-05",
+    "v5-discussion-13",
+    "v5-discussion-08",
+    "v5-06",
+    "v5-discussion-16",
+    "v5-03",
+    "v5-discussion-05",
+    "v5-discussion-19",
+    "v5-11",
+    "v5-discussion-10",
+    "v5-discussion-01",
+    "v5-discussion-14"
+  ],
+  "supplementalQuestions": [
+    {
+      "id": "v5-discussion-01",
+      "studyDay": 7,
+      "conceptRefs": [
+        91
+      ],
+      "discussionTurnId": "01a231a5-47e0-7331-9245-aff172256c9e",
+      "topic": "Private addresses versus a private transport path",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/network-connectivity/docs/how-to/choose-product"
+      ]
+    },
+    {
+      "id": "v5-discussion-02",
+      "studyDay": 7,
+      "conceptRefs": [
+        93
+      ],
+      "discussionTurnId": "01a231c4-6c70-7a90-a828-3df5280afb0e",
+      "topic": "Catalog metadata versus stored business records",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/knowledge-catalog/docs/introduction"
+      ]
+    },
+    {
+      "id": "v5-discussion-03",
+      "studyDay": 7,
+      "conceptRefs": [
+        96
+      ],
+      "discussionTurnId": "01a23215-8364-76d3-b3fe-f644e08def73",
+      "topic": "What a custom query quota measures",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/bigquery/docs/custom-quotas"
+      ]
+    },
+    {
+      "id": "v5-discussion-04",
+      "studyDay": 7,
+      "conceptRefs": [
+        97
+      ],
+      "discussionTurnId": "01a2321b-91e3-71c1-a4a6-19f5d1c5d33e",
+      "topic": "Image admission versus runtime isolation",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/binary-authorization/docs/overview"
+      ]
+    },
+    {
+      "id": "v5-discussion-05",
+      "studyDay": 7,
+      "conceptRefs": [
+        94
+      ],
+      "discussionTurnId": "01a231cc-1dcf-7f70-a51d-103f13086fe2",
+      "topic": "Per-node fit versus aggregate cluster capacity",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/deployed-workloads"
+      ]
+    },
+    {
+      "id": "v5-discussion-06",
+      "studyDay": 7,
+      "conceptRefs": [
+        101
+      ],
+      "discussionTurnId": "01a23231-7f2a-7a20-b139-71f9e48957b8",
+      "topic": "Identify the Shielded VM boot check",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/compute/shielded-vm/docs/shielded-vm"
+      ]
+    },
+    {
+      "id": "v5-discussion-07",
+      "studyDay": 7,
+      "conceptRefs": [
+        101
+      ],
+      "discussionTurnId": "01a23234-d2d2-7f10-b0ee-df21f857b5ef",
+      "topic": "Limits of VM deletion protection",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/compute/docs/instances/preventing-accidental-vm-deletion"
+      ]
+    },
+    {
+      "id": "v5-discussion-08",
+      "studyDay": 7,
+      "conceptRefs": [
+        103
+      ],
+      "discussionTurnId": "01a23241-3b03-7142-b8db-e01dc676fb24",
+      "topic": "CLI installation method determines component management",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/sdk/docs/components",
+        "https://docs.cloud.google.com/datastore/docs/tools/datastore-emulator"
+      ]
+    },
+    {
+      "id": "v5-discussion-09",
+      "studyDay": 7,
+      "conceptRefs": [
+        100
+      ],
+      "discussionTurnId": "01a2322b-495b-78a0-a95c-3affa415a973",
+      "topic": "A support case and an access approval are different actions",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/assured-workloads/access-approval/docs/overview"
+      ]
+    },
+    {
+      "id": "v5-discussion-10",
+      "studyDay": 8,
+      "conceptRefs": [
+        124
+      ],
+      "discussionTurnId": "01a23842-d068-7521-ba3d-0d1359b9703c",
+      "topic": "Use managed Spanner autoscaling when custom code is unwanted",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/spanner/docs/managed-autoscaler"
+      ]
+    },
+    {
+      "id": "v5-discussion-11",
+      "studyDay": 8,
+      "conceptRefs": [
+        121
+      ],
+      "discussionTurnId": "01a2382f-4289-7050-9d45-6f7f3576cc79",
+      "topic": "Existing disks versus future auto-deletion",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/compute/docs/troubleshooting/troubleshooting-migs",
+        "https://docs.cloud.google.com/compute/docs/instance-templates"
+      ]
+    },
+    {
+      "id": "v5-discussion-12",
+      "studyDay": 8,
+      "conceptRefs": [
+        118
+      ],
+      "discussionTurnId": "01a237f3-f02b-7341-a9ad-cc63a64640cc",
+      "topic": "Informational launch stages versus disabling a role",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/iam/docs/roles-overview"
+      ]
+    },
+    {
+      "id": "v5-discussion-13",
+      "studyDay": 8,
+      "conceptRefs": [
+        118
+      ],
+      "discussionTurnId": "01a237f3-f02b-7341-a9ad-cc63a64640cc",
+      "topic": "Permission compatibility and role maturity are separate",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/iam/docs/custom-roles-permissions-support",
+        "https://docs.cloud.google.com/iam/docs/roles-overview"
+      ]
+    },
+    {
+      "id": "v5-discussion-14",
+      "studyDay": 8,
+      "conceptRefs": [
+        117
+      ],
+      "discussionTurnId": "01a237ee-8b37-74d1-8729-ba7e0008cce3",
+      "topic": "Automation using your credentials is still user-driven activity",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/logging/docs/audit"
+      ]
+    },
+    {
+      "id": "v5-discussion-15",
+      "studyDay": 8,
+      "conceptRefs": [
+        119
+      ],
+      "discussionTurnId": "01a237fb-7352-7923-8485-7457e84d2ea4",
+      "topic": "Storage suitability versus data-type capability",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/storage/docs/introduction",
+        "https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-types",
+        "https://docs.cloud.google.com/sql/docs/postgres/features",
+        "https://www.postgresql.org/docs/current/datatype-json.html"
+      ]
+    },
+    {
+      "id": "v5-discussion-16",
+      "studyDay": 8,
+      "conceptRefs": [
+        110
+      ],
+      "discussionTurnId": "01a237ba-b2bd-7201-85df-f95f80d7bf27",
+      "topic": "Enabling a management API does not connect application networks",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/compute/docs/api/how-tos/api-requests-responses",
+        "https://docs.cloud.google.com/vpc/docs/vpc"
+      ]
+    },
+    {
+      "id": "v5-discussion-17",
+      "studyDay": 8,
+      "conceptRefs": [
+        114
+      ],
+      "discussionTurnId": "01a237d4-3a54-7f90-8266-54f6ddd277cc",
+      "topic": "New log routing does not backfill history",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/logging/docs/routing/overview"
+      ]
+    },
+    {
+      "id": "v5-discussion-18",
+      "studyDay": 8,
+      "conceptRefs": [
+        116
+      ],
+      "discussionTurnId": "01a237e4-f8ef-7cd1-9ac9-288497b4f319",
+      "topic": "Separate query execution permission from table reading",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/bigquery/docs/running-queries"
+      ]
+    },
+    {
+      "id": "v5-discussion-19",
+      "studyDay": 8,
+      "conceptRefs": [
+        115
+      ],
+      "discussionTurnId": "01a237df-7b82-7ce3-963a-382f172bec49",
+      "topic": "Project shutdown is a deletion workflow",
+      "kind": "discussion-original",
+      "officialReferences": [
+        "https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects"
+      ]
+    }
+  ],
+  "discussionThreads": [
+    {
+      "studyDay": 7,
+      "title": "Start day 7",
+      "threadId": "01a23194-76ce-7333-9bc8-27d21eab6376"
+    },
+    {
+      "studyDay": 8,
+      "title": "Start day 8",
+      "threadId": "01a237a5-5635-7380-b793-1d6b326347ce"
     }
   ]
 }

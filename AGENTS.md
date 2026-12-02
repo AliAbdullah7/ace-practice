@@ -17,5 +17,5 @@
 - Version 2 intentionally preserves user-requested selected PDF excerpts and the four image-only command choices. Do not publish the full PDF or mock HTML. Preserve original option counts/order, including the five-choice choose-two question.
 - Record source pages/numbers and keep verified-key corrections, historical limitations and official references in the explanation-only view. See `VERSION_2_NOTES.md` for the source and concept map.
 
-- Versions 3–5 are additive sets in `questions-v3.json`, `questions-v4.json`, and `questions-v5.json`; preserve every existing set and content version when adding another. Version 5 notes and its complete 322-question audit document the Day 7/8 source selection and intentional shortfall.
+- Versions 3–5 are additive sets in `questions-v3.json`, `questions-v4.json`, and `questions-v5.json`; preserve every existing set and content version when adding another. Version 5 notes and audit document the original 322-question PDF screening and the authorized expansion to 30 questions using 19 discussion originals. Keep those originals clearly attributed and never invent PDF page/question references for them.
 - Existing Render public URL: https://ace-practice.onrender.com/. Verify the deployed new bank and interface there after pushing; GitHub Pages success alone does not verify Render.

@@ -135,7 +135,8 @@ test('every V5 selection stays hidden until independent confirmation, with all f
     app.choose(q.answer);hidden();app.click('confirm-answer');
     const html=app.get('workspace').innerHTML;
     assert.equal((html.match(/<article class="explanation/g)||[]).length,q.options.length);
-    assert.ok(html.includes('original question '+q.source.question));
+    if(q.source.kind==='discussion-original'){assert.ok(html.includes(q.source.title));assert.ok(!html.includes('original question undefined'));assert.ok(!html.includes('PDF page'));}
+    else assert.ok(html.includes('original question '+q.source.question));
     assert.ok(html.includes(q.reviewNote.text.replaceAll('&','&amp;')));
     const saved=JSON.parse(app.store.get(engine.storageKey('v5')));
     assert.equal(saved.confirmed.filter(Boolean).length,i+1);
@@ -143,7 +144,7 @@ test('every V5 selection stays hidden until independent confirmation, with all f
   }
   for(const b of banks.filter(b=>b.id!=='v5'))assert.equal(app.store.get(engine.storageKey(b.id)),preserved.get(engine.storageKey(b.id)));
   const reloaded=await appHarness(app.store);reloaded.select('v5');
-  assert.ok(reloaded.get('progress-text').textContent.startsWith('11 of 11 confirmed'));
+  assert.ok(reloaded.get('progress-text').textContent.startsWith('30 of 30 confirmed'));
   reloaded.get('restart').emit('click');reloaded.get('confirm-dialog').querySelector('form').emit('submit',{submitter:{value:'confirm'}});
   for(const b of banks.filter(b=>b.id!=='v5'))assert.equal(reloaded.store.get(engine.storageKey(b.id)),preserved.get(engine.storageKey(b.id)));
 });

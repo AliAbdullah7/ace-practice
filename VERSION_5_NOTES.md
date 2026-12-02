@@ -1,4 +1,67 @@
-# Version 5 selection and review
+# Version 5 — 30 questions from Days 7 and 8
+
+Reviewed **December 2, 2026**. **30 questions: 15 Day 7 / 15 Day 8.** The set contains the **11 unchanged selected PDF excerpts** plus **19 original questions based on the actual Days 7–8 discussions** (9 Day 7 / 10 Day 8 additions). The user explicitly requested this expansion after reviewing the 11-question release; discussion-based original questions are now authorized. They are not presented as additional PDF excerpts. The PDF-only selection still has its historical 19-question shortfall; the expanded mixed-source set has **no count shortfall**.
+
+Content version: `ace-v5-2026-12-02-expanded`. Saved-attempt key remains `cloud-fieldnotes-ace-attempt-v1:v5`. **The previous 11-question V5 attempt resets and is not archived**, because the content and ordering changed. Versions 1–4 retain their exact content files, versions, storage keys and saved attempts. Their 117 questions are unchanged.
+
+## Discussion review and original additions
+
+Reviewed actual messages in the chats **Start day 7** and **Start day 8**, including the user's follow-up questions and the explanations. The [selection audit](VERSION_5_SELECTION_AUDIT.json) records the relevant discussion turn for every addition, its concept references and current official references. Private chat identifiers and copied conversation messages do not ship in the website. The site labels new questions **Original practice based on Day 7/8 discussion**, only after confirmation.
+
+The additions target the distinctions raised in conversation: metadata versus stored records; private addresses versus physical transport; data volume versus query count; image admission versus sandbox isolation; per-node resource fit; Secure Boot versus other VM controls; deletion versus stopping; installation method versus operating system; opening a support case versus approving data access; native versus custom Spanner scaling; existing disks versus future auto-delete behavior; informational role stage versus DISABLED; permission support versus role maturity; customer automation versus Google system actions; file-storage suitability versus JSON capability; management APIs versus network connections; future log routing versus history; dataset reads versus query job creation; and project shutdown versus an indefinite pause.
+
+Original scenarios are deliberately reframed around these distinctions rather than copied from the mock. For example, the Pending question supplies explicit node capacities and events; the emulator question uses the opposite installation method; and the Spanner question explicitly prohibits maintaining a custom poller/webhook so that the offered native managed solution has a clear discriminator. This does not retroactively declare the original ambiguous mock choices uniquely correct.
+
+All 19 originals have four options, one best answer, individual explanations and current primary references. Their stems and choices are original prose; they are not attributed to the PDF. Google Cloud documentation was checked for all new concepts. The Cloud SQL/PostgreSQL JSON clarification additionally links the database engine's official JSON documentation. No new images or source assets are required.
+
+## Current fixed mixed order
+
+All 30 questions are interleaved across days and provenance. The old PDF questions also have a different relative order. Ordering is fixed in the content file, with no reshuffle on reload, so a new attempt resumes consistently. The 11 complete PDF records retain their original IDs, question/option wording and option order, keys, pages, explanations and notes; only their position changes.
+
+| Current # | Stable ID | Type / source | Day | Mock concept refs | Focus |
+| --- | --- | --- | --- | --- | --- |
+| 1 | v5-discussion-06 | Original discussion practice | 7 | 101 | Identify the Shielded VM boot check |
+| 2 | v5-04 | PDF 175 | 8 | 124 | Spanner capacity response to CPU pressure |
+| 3 | v5-discussion-17 | Original discussion practice | 8 | 114 | New log routing does not backfill history |
+| 4 | v5-07 | PDF 181 | 7 | 90, 92 | Change existing and future object classes |
+| 5 | v5-discussion-04 | Original discussion practice | 7 | 97 | Image admission versus runtime isolation |
+| 6 | v5-discussion-12 | Original discussion practice | 8 | 118 | Informational launch stages versus disabling a role |
+| 7 | v5-02 | PDF 162 | 8 | 119 | Synchronize newly arriving local files |
+| 8 | v5-discussion-09 | Original discussion practice | 7 | 100 | A support case and an access approval are different actions |
+| 9 | v5-09 | PDF 248 | 7 | 102, 104 | Reuse a scoped permission definition across projects |
+| 10 | v5-discussion-15 | Original discussion practice | 8 | 119 | Storage suitability versus data-type capability |
+| 11 | v5-discussion-03 | Original discussion practice | 7 | 96 | What a custom query quota measures |
+| 12 | v5-08 | PDF 184 | 8 | 109 | Bring unmanaged identities under company control |
+| 13 | v5-discussion-11 | Original discussion practice | 8 | 121 | Existing disks versus future auto-deletion |
+| 14 | v5-01 | PDF 151 | 7 | 87 | Restrict outbound ports |
+| 15 | v5-discussion-02 | Original discussion practice | 7 | 93 | Catalog metadata versus stored business records |
+| 16 | v5-discussion-18 | Original discussion practice | 8 | 116 | Separate query execution permission from table reading |
+| 17 | v5-10 | PDF 292 | 8 | 119 | Managed selective bulk file transfer |
+| 18 | v5-discussion-07 | Original discussion practice | 7 | 101 | Limits of VM deletion protection |
+| 19 | v5-05 | PDF 169 | 7 | 91 | HA hybrid routing and failover capacity |
+| 20 | v5-discussion-13 | Original discussion practice | 8 | 118 | Permission compatibility and role maturity are separate |
+| 21 | v5-discussion-08 | Original discussion practice | 7 | 103 | CLI installation method determines component management |
+| 22 | v5-06 | PDF 183 | 8 | 122 | Managed Marketplace database versus self-hosting |
+| 23 | v5-discussion-16 | Original discussion practice | 8 | 110 | Enabling a management API does not connect application networks |
+| 24 | v5-03 | PDF 158 | 7 | 102 | Keep production permissions explicit |
+| 25 | v5-discussion-05 | Original discussion practice | 7 | 94 | Per-node fit versus aggregate cluster capacity |
+| 26 | v5-discussion-19 | Original discussion practice | 8 | 115 | Project shutdown is a deletion workflow |
+| 27 | v5-11 | PDF 253 | 7 | 86, 95 | Alert on administrative configuration changes |
+| 28 | v5-discussion-10 | Original discussion practice | 8 | 124 | Use managed Spanner autoscaling when custom code is unwanted |
+| 29 | v5-discussion-01 | Original discussion practice | 7 | 91 | Private addresses versus a private transport path |
+| 30 | v5-discussion-14 | Original discussion practice | 8 | 117 | Automation using your credentials is still user-driven activity |
+
+## Coverage and verification limits
+
+Reaching 30 questions does not provide complete coverage of all 40 mock tasks. New questions now cover several earlier gaps or explicit clarifications, including boot integrity, deletion-protection limits, catalog metadata, query quota units, image admission, per-node scheduling fit, emulator installation, Access Approval process, role stages/support levels, audit categorization, log-history boundaries, query job IAM, management APIs, project shutdown and managed Spanner scaling.
+
+Remaining gaps include new project/service-budget scenarios, fixed 96-vCPU sizing, exact archive/version lifecycle choices and geographic compliance, Spanner key-hotspot remediation, billing-report viewer grants, minimum service-account lifecycle administration, non-restartable GPU job placement, SAML/AD synchronization mechanics, domain-restricted auditor setup, backup scheduling, private-log viewer grants, named CLI configurations and per-VM monthly egress-cost alerts. Some are already practiced in Versions 1–4 or the completed mock; adjacent material is not claimed as full coverage. The following historical PDF-only review retains the original screening decisions and source-key review. Its practice numbers and coverage gaps refer to the **initial 11-question release**, not the current mixed order.
+
+Automated checks protect every retained PDF record byte-for-byte at the record level, the unchanged older banks, the 19/11 composition, 15/15 distribution, discussion attribution, fixed order, old-V5 attempt rejection and per-question disclosure. Exact-set multi-answer scoring in the earlier versions is unchanged. See [TESTING.md](TESTING.md) for browser and publication evidence.
+
+---
+
+# Historical PDF-only Version 5 selection and review
 
 Reviewed **December 2, 2026**. **11 qualifying questions: 6 Day 7 / 5 Day 8. Target 30; shortfall 19** (9 below the approximate Day 7 target, 10 below Day 8). This is an optional practice bank, not a daily assignment. Relevance and distinct requirements take priority over quantity. No questions were generated or rewritten to fill the remaining slots.
 
