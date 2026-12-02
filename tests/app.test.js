@@ -114,3 +114,36 @@ test('every V4 selection stays hidden until independent confirmation, including 
   reloaded.get('restart').emit('click');reloaded.get('confirm-dialog').querySelector('form').emit('submit',{submitter:{value:'confirm'}});
   for(const b of banks.filter(b=>b.id!=='v4'))assert.equal(reloaded.store.get(engine.storageKey(b.id)),preserved.get(engine.storageKey(b.id)));
 });
+test('every V5 selection stays hidden until independent confirmation, with all four older attempts preserved',async()=>{
+  const app=await appHarness(),bank=banks.find(b=>b.id==='v5');
+  for(const b of banks.filter(b=>b.id!=='v5')){app.select(b.id);app.choose(b.questions[0].answer);app.click('confirm-answer');}
+  const preserved=new Map(app.store);app.select('v5');
+  for(let i=0;i<bank.questions.length;i++){
+    const q=bank.questions[i];app.go(i);
+    const hidden=()=>{
+      const html=app.get('workspace').innerHTML;
+      assert.ok(!/class="(?:explanation |review-note|review-meta|docs|source-reference)/.test(html));
+      assert.ok(!html.includes(q.topic));assert.ok(!html.includes(q.reviewNote.text));
+      for(const o of q.options)assert.ok(!html.includes(o.explanation));
+    };
+    hidden();
+    if(Array.isArray(q.answer)){
+      app.choose([q.answer[0]]);assert.equal(app.get('confirm-answer').disabled,true);
+      app.click('confirm-answer');hidden();
+      assert.equal(JSON.parse(app.store.get(engine.storageKey('v5'))).confirmed[i],false);
+    }
+    app.choose(q.answer);hidden();app.click('confirm-answer');
+    const html=app.get('workspace').innerHTML;
+    assert.equal((html.match(/<article class="explanation/g)||[]).length,q.options.length);
+    assert.ok(html.includes('original question '+q.source.question));
+    assert.ok(html.includes(q.reviewNote.text.replaceAll('&','&amp;')));
+    const saved=JSON.parse(app.store.get(engine.storageKey('v5')));
+    assert.equal(saved.confirmed.filter(Boolean).length,i+1);
+    assert.ok(saved.confirmed.slice(i+1).every(x=>!x));
+  }
+  for(const b of banks.filter(b=>b.id!=='v5'))assert.equal(app.store.get(engine.storageKey(b.id)),preserved.get(engine.storageKey(b.id)));
+  const reloaded=await appHarness(app.store);reloaded.select('v5');
+  assert.ok(reloaded.get('progress-text').textContent.startsWith('11 of 11 confirmed'));
+  reloaded.get('restart').emit('click');reloaded.get('confirm-dialog').querySelector('form').emit('submit',{submitter:{value:'confirm'}});
+  for(const b of banks.filter(b=>b.id!=='v5'))assert.equal(reloaded.store.get(engine.storageKey(b.id)),preserved.get(engine.storageKey(b.id)));
+});

@@ -1,0 +1,584 @@
+{
+  "version": "ace-v5-2026-12-02",
+  "reviewed": "2026-12-02",
+  "questions": [
+    {
+      "id": "v5-01",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 151,
+        "pages": [
+          101
+        ],
+        "printedAnswer": "A",
+        "verifiedAnswer": "A"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        87
+      ],
+      "topic": "Restrict outbound ports",
+      "question": "You are working with a user to set up an application in a new VPC behind a firewall. The user is concerned about data egress. You want to configure the fewest open egress ports. What should you do?",
+      "options": [
+        {
+          "text": "Set up a low-priority (65534) rule that blocks all egress and a high-priority rule (1000) that allows only the appropriate ports.",
+          "explanation": "A deny-all egress rule at 65534 overrides the implied allow at 65535. The narrower allow at 1000 wins for the required ports, leaving other outbound connections blocked."
+        },
+        {
+          "text": "Set up a high-priority (1000) rule that pairs both ingress and egress ports.",
+          "explanation": "A VPC firewall rule has one direction. Pairing ingress and egress in one rule does not define the required outbound default-deny policy."
+        },
+        {
+          "text": "Set up a high-priority (1000) rule that blocks all egress and a low-priority (65534) rule that allows only the appropriate ports.",
+          "explanation": "The deny at 1000 wins before the allow at 65534 is reached. This blocks even the ports that the application needs."
+        },
+        {
+          "text": "Set up a high-priority (1000) rule to allow the appropriate ports.",
+          "explanation": "Adding an allow does not remove the implied allow-all egress rule. Other outbound ports would remain available."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "The port-control task is outbound here. Lower numeric priorities take precedence. Stateful response traffic and always-allowed traffic are separate firewall behaviors; these rules govern new connections subject to VPC firewall evaluation."
+      },
+      "docs": [
+        {
+          "title": "VPC firewall rule direction, priority and implied rules",
+          "url": "https://docs.cloud.google.com/firewall/docs/firewalls"
+        }
+      ]
+    },
+    {
+      "id": "v5-02",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 162,
+        "pages": [
+          108
+        ],
+        "printedAnswer": "C",
+        "verifiedAnswer": "C"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        119
+      ],
+      "topic": "Synchronize newly arriving local files",
+      "question": "You are working for a hospital that stores Its medical images in an on-premises data room. The hospital wants to use Cloud Storage for archival storage of these images. The hospital wants an automated process to upload any new medical images to Cloud Storage. You need to design and implement a solution. What should you do?",
+      "options": [
+        {
+          "text": "Deploy a Dataflow job from the batch template \"Datastore lo Cloud Storage\" Schedule the batch job on the desired interval",
+          "explanation": "This template reads Datastore data. The source here is a local directory of medical images, so that template does not upload the hospital files."
+        },
+        {
+          "text": "In the Cloud Console, go to Cloud Storage Upload the relevant images to the appropriate bucket",
+          "explanation": "A console upload handles selected files manually. It does not provide the recurring automated upload process requested for newly arriving images."
+        },
+        {
+          "text": "Create a script that uses the gsutil command line interface to synchronize the on-premises storage with Cloud Storage Schedule the script as a cron job",
+          "explanation": "A scheduled synchronization script compares the local source with the bucket and transfers new or changed files on subsequent runs. It supplies both file transfer and recurring execution."
+        },
+        {
+          "text": "Create a Pub/Sub topic, and enable a Cloud Storage trigger for the Pub/Sub topic. Create an application that sends all medical images to the Pub/Sub lope",
+          "explanation": "Cloud Storage notifications describe events in the bucket. They do not discover files in the on-premises directory or upload their contents; sending image data through Pub/Sub is not the offered file-sync workflow."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "legacy",
+        "text": "The PDF uses gsutil, which remains available but is no longer the recommended Storage CLI. For new work use gcloud storage rsync. Configure authenticated bucket access, recursive paths, scheduling and retry monitoring. Avoid deletion flags unless a mirror that deletes destination files is intended."
+      },
+      "docs": [
+        {
+          "title": "Current directory synchronization command",
+          "url": "https://docs.cloud.google.com/sdk/gcloud/reference/storage/rsync"
+        },
+        {
+          "title": "gsutil status and migration guidance",
+          "url": "https://docs.cloud.google.com/storage/docs/gsutil"
+        }
+      ]
+    },
+    {
+      "id": "v5-03",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 158,
+        "pages": [
+          105,
+          106
+        ],
+        "printedAnswer": "C",
+        "verifiedAnswer": "C"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        102
+      ],
+      "topic": "Keep production permissions explicit",
+      "question": "Your company uses a large number of Google Cloud services centralized in a single project. All teams have specific projects for testing and development. The DevOps team needs access to all of the production services in order to perform their job. You want to prevent Google Cloud product changes from broadening their permissions in the future. You want to follow Google-recommended practices. What should you do?",
+      "options": [
+        {
+          "text": "Grant all members of the DevOps team the role of Project Editor on the organization level.",
+          "explanation": "An organization-level Editor grant reaches well beyond the production project. Its Google-managed permission bundle also fails the requirement to prevent future automatic expansion."
+        },
+        {
+          "text": "Grant all members of the DevOps team the role of Project Editor on the production project.",
+          "explanation": "The project scope is narrower, but Editor remains a broad basic role. Its permission bundle is managed by Google rather than fixed by your explicit custom definition."
+        },
+        {
+          "text": "Create a custom role that combines the required permissions. Grant the DevOps team the custom role on the production project.",
+          "explanation": "A project-scoped custom role lets the team enumerate the required production permissions. Google does not automatically add new service permissions to that custom role."
+        },
+        {
+          "text": "Create a custom role that combines the required permissions. Grant the DevOps team the custom role on the organization level.",
+          "explanation": "The explicit permission list helps, but granting it at the organization level extends access to descendant projects, including environments outside the stated production scope."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "This question adds a future-permission constraint to custom-role design. Custom roles require maintenance and do not override other existing grants. Usually prefer suitable predefined roles; the explicit requirement here justifies maintaining a custom role."
+      },
+      "docs": [
+        {
+          "title": "Choose a role type",
+          "url": "https://docs.cloud.google.com/iam/docs/choose-role-type"
+        },
+        {
+          "title": "Roles and custom-role scope",
+          "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+        }
+      ]
+    },
+    {
+      "id": "v5-04",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 175,
+        "pages": [
+          114
+        ],
+        "printedAnswer": "B",
+        "verifiedAnswer": "C"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        124
+      ],
+      "topic": "Spanner capacity response to CPU pressure",
+      "question": "You need to manage a Cloud Spanner Instance for best query performance. Your instance in production runs in a single Google Cloud region. You need to improve performance in the shortest amount of time. You want to follow Google best practices for service configuration. What should you do?",
+      "options": [
+        {
+          "text": "Create an alert in Cloud Monitoring to alert when the percentage of high priority CPU utilization reaches 45% If you exceed this threshold, add nodes lo your instance.",
+          "explanation": "Adding capacity is the quick response, but 45% is the general per-region high-priority recommendation for dual-region and multi-region instances. This instance is regional."
+        },
+        {
+          "text": "Create an alert in Cloud Monitoring to alert when the percentage to high priority CPU utilization reaches 45% Use database query statistics to identify queries that result in high CPU usage, and then rewrite those queries to optimize their resource usage",
+          "explanation": "This combines the wrong general threshold for a regional instance with query rewriting, which takes diagnosis and engineering time. It does not best meet the fastest-configuration-response requirement."
+        },
+        {
+          "text": "Create an alert in Cloud Monitoring to alert when the percentage of high priority CPU utilization reaches 65% If you exceed this threshold, add nodes to your instance",
+          "explanation": "For a regional instance, the general high-priority CPU ceiling is 65%. Increasing compute capacity is the documented starting response to sustained excessive CPU and is faster than rewriting queries."
+        },
+        {
+          "text": "Create an alert in Cloud Monitoring to alert when the percentage of high priority CPU utilization reaches 65%. Use database query statistics to identity queries that result in high CPU usage, and then rewrite those queries to optimize their resource usage.",
+          "explanation": "The regional threshold is appropriate, but query analysis and rewriting are an optimization project. Adding capacity is the faster offered service-configuration action."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "corrected-key",
+        "text": "Printed B is corrected to C. Current Spanner guidance uses 65% high-priority CPU for regional instances and recommends increasing compute capacity as a starting point. Workload-specific latency targets may require lower utilization. Modern managed autoscaling can automate capacity changes; the unchanged choices ask for a rapid manual configuration response, not a new autoscaling design."
+      },
+      "docs": [
+        {
+          "title": "Spanner CPU recommendations and remediation",
+          "url": "https://docs.cloud.google.com/spanner/docs/cpu-utilization"
+        },
+        {
+          "title": "Compute capacity and scaling",
+          "url": "https://docs.cloud.google.com/spanner/docs/compute-capacity"
+        },
+        {
+          "title": "Current managed autoscaler",
+          "url": "https://docs.cloud.google.com/spanner/docs/managed-autoscaler"
+        }
+      ]
+    },
+    {
+      "id": "v5-05",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 169,
+        "pages": [
+          112
+        ],
+        "printedAnswer": "C",
+        "verifiedAnswer": "C"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        91
+      ],
+      "topic": "HA hybrid routing and failover capacity",
+      "question": "You have been asked to create robust Virtual Private Network (VPN) connectivity between a new Virtual Private Cloud (VPC) and a remote site. Key requirements include dynamic routing, a shared address space of 10.19.0.1/22, and no overprovisioning of tunnels during a failover event. You want to follow Google-recommended practices to set up a high availability Cloud VPN. What should you do?",
+      "options": [
+        {
+          "text": "Use a custom mode VPC network, configure static routes, and use active/passive routing",
+          "explanation": "A custom network lets you choose address ranges, but static routes do not meet the explicit dynamic-routing requirement. HA VPN requires BGP."
+        },
+        {
+          "text": "Use an automatic mode VPC network, configure static routes, and use active/active routing",
+          "explanation": "Static routes fail the dynamic-routing requirement. Active-active operation also makes combined normal capacity larger than the capacity after one tunnel fails."
+        },
+        {
+          "text": "Use a custom mode VPC network use Cloud Router border gateway protocol (86P) routes, and use active/passive routing",
+          "explanation": "Custom mode supports deliberate subnet planning. Cloud Router supplies dynamic BGP routes, while an active-passive pair preserves the same usable one-tunnel bandwidth after failover."
+        },
+        {
+          "text": "Use an automatic mode VPC network, use Cloud Router border gateway protocol (BGP) routes and configure policy-based routing",
+          "explanation": "HA VPN uses dynamic BGP routing with broad traffic selectors, rather than the Classic VPN policy-based configuration offered here. Automatic-mode subnet allocation also does not express the requested custom address plan."
+        }
+      ],
+      "answer": 2,
+      "reviewNote": {
+        "kind": "source-typo",
+        "text": "The source prints 86P where BGP is intended and writes an address within a /22 rather than its canonical network base. Preserve the source text; plan valid non-overlapping local and remote subnets (10.19.0.1 belongs to 10.19.0.0/22). Identical overlapping subnets on both sides are not supported by this choice. Active-passive means both tunnels exist, with route priorities choosing the preferred path; failover can still lose packets temporarily."
+      },
+      "docs": [
+        {
+          "title": "HA VPN topologies and active-passive routing",
+          "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/topologies"
+        },
+        {
+          "title": "VPN networks and routing requirements",
+          "url": "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/choosing-networks-routing"
+        }
+      ]
+    },
+    {
+      "id": "v5-06",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 183,
+        "pages": [
+          118
+        ],
+        "printedAnswer": "B",
+        "verifiedAnswer": "B"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        122
+      ],
+      "topic": "Managed Marketplace database versus self-hosting",
+      "question": "You are creating an application that will run on Google Kubernetes Engine. You have identified MongoDB as the most suitable database system for your application and want to deploy a managed MongoDB environment that provides a support SL A. What should you do?",
+      "options": [
+        {
+          "text": "Create a Cloud Bigtable cluster and use the HBase API",
+          "explanation": "Bigtable is a different database and its HBase API is not a managed MongoDB deployment. It does not meet the specified database choice."
+        },
+        {
+          "text": "Deploy MongoDB Alias from the Google Cloud Marketplace",
+          "explanation": "The source means MongoDB Atlas, the managed database available through Marketplace. Choose a deployment and support plan whose availability and support terms meet the requirement."
+        },
+        {
+          "text": "Download a MongoDB installation package and run it on Compute Engine instances",
+          "explanation": "Installing MongoDB on a VM leaves database operations and support arrangements with your team. A VM infrastructure SLA does not turn the database into a managed MongoDB service."
+        },
+        {
+          "text": "Download a MongoDB installation package, and run it on a Managed Instance Group",
+          "explanation": "A managed instance group manages VM instances, not MongoDB database operations, replication safety or vendor support. Installing the database there does not supply the requested managed service."
+        }
+      ],
+      "answer": 1,
+      "reviewNote": {
+        "kind": "source-typo",
+        "text": "The PDF prints MongoDB Alias for Atlas and splits SLA across a line break. The question is retained with that wording. Google distinguishes managed Atlas from Marketplace Community Edition and self-hosted installations. A support or availability commitment depends on the selected Atlas tier and contract; Marketplace procurement alone is not an SLA."
+      },
+      "docs": [
+        {
+          "title": "Google Cloud: managed Atlas versus Community Edition",
+          "url": "https://cloud.google.com/blog/topics/partners/mongodb-atlas-or-community-edition-pros-and-cons"
+        },
+        {
+          "title": "Google Cloud: Atlas Marketplace integration",
+          "url": "https://cloud.google.com/blog/topics/partners/mongodb-expands-partnership-with-google-cloud"
+        }
+      ]
+    },
+    {
+      "id": "v5-07",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 181,
+        "pages": [
+          117
+        ],
+        "printedAnswer": "B",
+        "verifiedAnswer": "A"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        90,
+        92
+      ],
+      "topic": "Change existing and future object classes",
+      "question": "You need to immediately change the storage class of an existing Google Cloud bucket. You need to reduce service cost for infrequently accessed files stored in that bucket and for all files that will be added to that bucket in the future. What should you do?",
+      "options": [
+        {
+          "text": "Use the gsutil to rewrite the storage class for the bucket Change the default storage class for the bucket",
+          "explanation": "Rewrite the existing objects with the desired class, then change the bucket default for future uploads that do not specify a class. These address existing and future objects separately without replacing the bucket."
+        },
+        {
+          "text": "Use the gsutil to rewrite the storage class for the bucket Set up Object Lifecycle management on the bucket",
+          "explanation": "Rewriting can change existing objects, but lifecycle transitions are asynchronous and do not change the default class used for new uploads. This is not the direct immediate-and-default workflow requested."
+        },
+        {
+          "text": "Create a new bucket and change the default storage class for the bucket Set up Object Lifecycle management on lite bucket",
+          "explanation": "A new bucket is unnecessary and does not update objects left in the existing bucket. Lifecycle processing is asynchronous rather than an immediate conversion."
+        },
+        {
+          "text": "Create a new bucket and change the default storage class for the bucket import the files from the previous bucket into the new bucket",
+          "explanation": "Copying to a new bucket can reclassify data, but creates an unnecessary migration and requires future writers to switch buckets. The original bucket can be updated directly."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "corrected-key",
+        "text": "Printed B is corrected to A. The PDF loosely says rewrite the class for the bucket: rewrite applies to objects, while the default is a bucket setting. Changing that default does not retroactively change existing objects. gsutil is historical CLI wording; use current gcloud storage commands for new work. Explicit upload classes override the default; rewrites and early deletion can incur charges."
+      },
+      "docs": [
+        {
+          "title": "Change existing object storage classes",
+          "url": "https://docs.cloud.google.com/storage/docs/changing-storage-classes"
+        },
+        {
+          "title": "Change the bucket default",
+          "url": "https://docs.cloud.google.com/storage/docs/changing-default-storage-class"
+        },
+        {
+          "title": "Current Storage CLI guidance",
+          "url": "https://docs.cloud.google.com/storage/docs/gsutil"
+        }
+      ]
+    },
+    {
+      "id": "v5-08",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 184,
+        "pages": [
+          118
+        ],
+        "printedAnswer": "A",
+        "verifiedAnswer": "A"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        109
+      ],
+      "topic": "Bring unmanaged identities under company control",
+      "question": "You need to add a group of new users to Cloud Identity. Some of the users already have existing Google accounts. You want to follow one of Google's recommended practices and avoid conflicting accounts. What should you do?",
+      "options": [
+        {
+          "text": "Invite the user to transfer their existing account",
+          "explanation": "For eligible consumer accounts using the verified company domain, invite the user to transfer the account. Acceptance converts it to a managed Cloud Identity or Workspace account and avoids creating a competing identity."
+        },
+        {
+          "text": "Invite the user to use an email alias to resolve the conflict",
+          "explanation": "An alias does not convert the existing consumer account into an organization-managed account. Renaming can separate personal data, but is not the offered managed-account transfer workflow."
+        },
+        {
+          "text": "Tell the user that they must delete their existing account",
+          "explanation": "Deletion is unnecessary and can lose account data. The supported transfer process avoids demanding deletion of an eligible existing account."
+        },
+        {
+          "text": "Tell the user to remove all personal email from the existing account",
+          "explanation": "Removing personal email is not the account-transfer process and does not by itself establish organizational management of the identity."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "This applies to eligible unmanaged accounts whose primary email uses your verified domain. A personal Gmail account cannot simply be transferred into your company domain this way. Administrators use the unmanaged-user transfer tool and the user must consent. Resolve these identities before provisioning conflicting managed accounts or synchronizing the directory."
+      },
+      "docs": [
+        {
+          "title": "Migrate consumer accounts",
+          "url": "https://docs.cloud.google.com/architecture/identity/migrating-consumer-accounts"
+        },
+        {
+          "title": "Assess existing user accounts",
+          "url": "https://docs.cloud.google.com/architecture/identity/assessing-existing-user-accounts"
+        }
+      ]
+    },
+    {
+      "id": "v5-09",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 248,
+        "pages": [
+          149,
+          150
+        ],
+        "printedAnswer": "D",
+        "verifiedAnswer": "D"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        102,
+        104
+      ],
+      "topic": "Reuse a scoped permission definition across projects",
+      "question": "Your company requires all developers to have the same permissions, regardless of the Google Cloud project they are working on. Your company's security policy also restricts developer permissions to Compute Engine. Cloud Functions, and Cloud SQL. You want to implement the security policy with minimal effort. What should you do?",
+      "options": [
+        {
+          "text": "• Create a custom role with Compute Engine, Cloud Functions, and Cloud SQL permissions in one project within the Google Cloud organization. • Copy the role across all projects created within the organization with the gcloud iam roles copy command. • Assign the role to developers in those projects.",
+          "explanation": "Independent project copies require repeated grants and separate maintenance. This can drift as more projects are added; it misses the minimum-effort goal for one shared organization-wide definition."
+        },
+        {
+          "text": "• Add all developers to a Google group in Google Groups for Workspace. • Assign the predefined role of Compute Admin to the Google group at the Google Cloud organization level.",
+          "explanation": "Group management is appropriate, but Compute Admin does not supply the required Cloud Functions and Cloud SQL permissions. It cannot implement the complete stated policy."
+        },
+        {
+          "text": "• Add all developers to a Google group in Cloud Identity. • Assign predefined roles for Compute Engine, Cloud Functions, and Cloud SQL permissions to the Google group for each project in the Google Cloud organization.",
+          "explanation": "Project-by-project predefined grants can provide access but require repeated bindings and need careful review for extra permissions. The offered shared organization role avoids maintaining the same policy separately in every project."
+        },
+        {
+          "text": "• Add all developers to a Google group in Cloud Identity. • Create a custom role with Compute Engine, Cloud Functions, and Cloud SQL permissions at the Google Cloud organization level. • Assign the custom role to the Google group.",
+          "explanation": "A group handles developer membership centrally. An organization-level custom role provides one reusable definition containing the allowed permissions; grant it at the common ancestor for consistent inherited access to the intended projects."
+        }
+      ],
+      "answer": 3,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "Creating an organization-level role only defines it; a binding is still required. For the stated all-project policy, bind the group at the organization or appropriate common ancestor. Organization roles can also be granted separately to descendants. Include only required supported permissions. Cloud Functions is historical naming; check current Cloud Run functions permissions when maintaining a real policy."
+      },
+      "docs": [
+        {
+          "title": "Create and manage custom roles",
+          "url": "https://docs.cloud.google.com/iam/docs/creating-custom-roles"
+        },
+        {
+          "title": "Role scope and inheritance",
+          "url": "https://docs.cloud.google.com/iam/docs/roles-overview"
+        }
+      ]
+    },
+    {
+      "id": "v5-10",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 292,
+        "pages": [
+          173
+        ],
+        "printedAnswer": "D",
+        "verifiedAnswer": "D"
+      },
+      "studyDay": 8,
+      "conceptRefs": [
+        119
+      ],
+      "topic": "Managed selective bulk file transfer",
+      "question": "(Your digital media company stores a large number of video files on-premises. Each video file ranges from 100 MB to 100 GB. You are currently storing 150 TB of video data in your on-premises network, with no room for expansion. You need to migrate all infrequently accessed video files older than one year to Cloud Storage to ensure that on-premises storage remains available for new files. You must also minimize costs and control bandwidth usage. What should you do?)",
+      "options": [
+        {
+          "text": "Create a Cloud Storage bucket. Establish an Identity and Access Management (IAM) role with write permissions to the bucket. Use the gsutil tool to directly copy files over the network to Cloud Storage.",
+          "explanation": "A direct CLI copy can move files, but the offered command workflow omits managed bulk orchestration, eligibility selection and shared bandwidth controls. Those require additional scripting and operations."
+        },
+        {
+          "text": "Set up a Cloud Interconnect connection between the on-premises network and Google Cloud. Establish a private endpoint for Filestore access. Transfer the data from the existing Network File System (NFS) to Filestore.",
+          "explanation": "Filestore is a managed file system rather than the required Cloud Storage archive destination. Dedicated connectivity also adds setup and cost that the stated transfer does not establish a need for."
+        },
+        {
+          "text": "Use Transfer Appliance to request an appliance. Load the data locally, and ship the appliance back to Google for ingestion into Cloud Storage.",
+          "explanation": "An offline appliance is useful when network transfer is infeasible or too slow. The source gives no such connectivity or deadline constraint; the managed online service directly offers transfer controls for the stated requirements."
+        },
+        {
+          "text": "Use Storage Transfer Service to move the data from the selected on-premises file storage systems to a Cloud Storage bucket.",
+          "explanation": "Storage Transfer Service supports agent-based file-system transfers with managed retries and agent-pool bandwidth limits. Select eligible older files using a verified manifest or supported source-selection workflow, then transfer to the archive bucket."
+        }
+      ],
+      "answer": 3,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "Printed D is retained; the handwritten C and highlighting are annotations, not the printed key. This is the best offered managed online workflow when adequate network connectivity is available. Do not assume cloud-object age filters apply unchanged to file-system sources: a manifest can select the older files. Set an appropriate storage class separately. Verify successful copies before removing local originals; a copy alone does not free source space. Offline transfer can be preferable when measured bandwidth or deadlines rule out online transfer."
+      },
+      "docs": [
+        {
+          "title": "Transfer from file systems to Cloud Storage",
+          "url": "https://docs.cloud.google.com/storage-transfer/docs/create-transfers/agent-based/file-system-to-cloud-storage"
+        },
+        {
+          "title": "File-system transfer prerequisites",
+          "url": "https://docs.cloud.google.com/storage-transfer/docs/on-prem-set-up"
+        },
+        {
+          "title": "Select files with a manifest",
+          "url": "https://docs.cloud.google.com/storage-transfer/docs/manifest"
+        }
+      ]
+    },
+    {
+      "id": "v5-11",
+      "source": {
+        "file": "GCPACE 2.pdf",
+        "question": 253,
+        "pages": [
+          152
+        ],
+        "printedAnswer": "A",
+        "verifiedAnswer": "A"
+      },
+      "studyDay": 7,
+      "conceptRefs": [
+        86,
+        95
+      ],
+      "topic": "Alert on administrative configuration changes",
+      "question": "After a recent security incident, your startup company wants better insight into what is happening in the Google Cloud environment. You need to monitor unexpected firewall changes and instance creation. Your company prefers simple solutions. What should you do?",
+      "options": [
+        {
+          "text": "Use Cloud Logging filters to create log-based metrics for firewall and instance actions. Monitor the changes and set up reasonable alerts.",
+          "explanation": "Filter Admin Activity audit entries for firewall changes and instance creation, count relevant events with log-based metrics, and alert on the resulting time series. This uses managed logging and monitoring."
+        },
+        {
+          "text": "Install Kibana on a compute Instance. Create a log sink to forward Cloud Audit Logs filtered for firewalls and compute instances to Pub/Sub. Target the Pub/Sub topic to push messages to the Kibana instance. Analyze the logs on Kibana in real time.",
+          "explanation": "This adds a VM and a separate analysis system to operate. A generic Pub/Sub push subscription is not automatically a Kibana ingestion endpoint; the offered setup adds integration work."
+        },
+        {
+          "text": "Turn on Google Cloud firewall rules logging, and set up alerts for any insert, update, or delete events.",
+          "explanation": "Firewall Rules Logging records traffic decisions made by rules. Firewall creation, update and deletion are administrative API operations recorded in audit logs; traffic logging also does not cover VM creation."
+        },
+        {
+          "text": "Create a log sink to forward Cloud Audit Logs filtered for firewalls and compute instances to Cloud Storage. Use BigQuery to periodically analyze log events in the storage bucket.",
+          "explanation": "Archival plus periodic SQL can support later investigation, but adds transfer and analysis steps. It is less direct for simple managed monitoring and alerting on new administrative events."
+        }
+      ],
+      "answer": 0,
+      "reviewNote": {
+        "kind": "clarification",
+        "text": "Use Admin Activity audit logs for configuration changes, rather than Firewall Rules Logging packet records. Configure the filter, metric, alert condition and notification channel. User-defined log-based metrics do not backfill older entries. A direct log-based alert is another modern option, but is absent from the unchanged choices."
+      },
+      "docs": [
+        {
+          "title": "Cloud Audit Logs categories",
+          "url": "https://docs.cloud.google.com/logging/docs/audit"
+        },
+        {
+          "title": "Log-based metrics",
+          "url": "https://docs.cloud.google.com/logging/docs/logs-based-metrics"
+        },
+        {
+          "title": "Alert on log-based metrics",
+          "url": "https://docs.cloud.google.com/logging/docs/logs-based-metrics/charts-and-alerts"
+        }
+      ]
+    }
+  ]
+}

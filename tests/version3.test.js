@@ -43,7 +43,7 @@ test('V3 stems, option wording/order, counts and code image match the reviewed P
   assert.ok(pending.questionCode.includes('myapp-deployment-58ddbbb995-lp86m'));
   assert.ok(q.questionCode.includes('value: "t0ugh2guess!"'));
 });
-test('all four versions preserve every other version on restart and reject cross-version restoration',()=>{
+test('all registered versions preserve every other version on restart and reject cross-version restoration',()=>{
   const saved=new Map();
   for(const b of banks){
     const a=freshAttempt(b.version,b.questions.length);
@@ -51,7 +51,7 @@ test('all four versions preserve every other version on restart and reject cross
     chooseAnswer(a,2,b.questions[2].answer,b.questions[2]);a.flags[2]=true;a.current=2;
     saved.set(storageKey(b.id),JSON.stringify(a));
   }
-  assert.equal(new Set(banks.map(b=>storageKey(b.id))).size,4);
+  assert.equal(new Set(banks.map(b=>storageKey(b.id))).size,banks.length);
   for(const b of banks){
     const store=new Map(saved);store.set(storageKey(b.id),JSON.stringify(freshAttempt(b.version,b.questions.length)));
     for(const other of banks.filter(o=>o.id!==b.id)){
@@ -68,7 +68,7 @@ test('deployment output contains exactly the website files and required assets, 
   const root=new URL('../dist/',import.meta.url);
   const walk=(dir,prefix='')=>readdirSync(dir).flatMap(f=>statSync(new URL(f,dir)).isDirectory()?walk(new URL(f+'/',dir),prefix+f+'/'):[prefix+f]);
   const files=walk(root).sort();
-  assert.deepEqual(files,['.nojekyll','app.js','assets/pdf-q249-a.png','assets/pdf-q249-b.png','assets/pdf-q249-c.png','assets/pdf-q249-d.png','assets/pdf-q42-yaml.jpg','assets/pdf-q72-context.png','assets/pdf-q94-status.jpg','engine.js','icon.svg','index.html','questions-v2.json','questions-v3.json','questions-v4.json','questions.json','styles.css'].sort());
+  assert.deepEqual(files,['.nojekyll','app.js','assets/pdf-q249-a.png','assets/pdf-q249-b.png','assets/pdf-q249-c.png','assets/pdf-q249-d.png','assets/pdf-q42-yaml.jpg','assets/pdf-q72-context.png','assets/pdf-q94-status.jpg','engine.js','icon.svg','index.html','questions-v2.json','questions-v3.json','questions-v4.json','questions-v5.json','questions.json','styles.css'].sort());
   const html=readFileSync(new URL('index.html',root),'utf8');
   for(const bank of banks){assert.ok(html.includes(`value="${bank.id}"`));assert.deepEqual(JSON.parse(readFileSync(new URL(bank.file,root))).questions,bank.questions);}
 });

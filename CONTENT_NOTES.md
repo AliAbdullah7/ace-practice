@@ -74,3 +74,7 @@ The separate PDF-derived set is documented in [VERSION_2_NOTES.md](VERSION_2_NOT
 ## Version 4
 
 [VERSION_4_NOTES.md](VERSION_4_NOTES.md) records 17 unused PDF excerpts for Days 5–6 (9 / 8), the 13-question shortfall, all source/page/concept/key mappings and current-behavior caveats. [The full-source audit](VERSION_4_SELECTION_AUDIT.json) accounts for all 322 PDF questions. Versions 1–3 are byte-for-byte unchanged. Version 4 uses its own content version and saved attempt.
+
+## Version 5 — Days 7 and 8
+
+Version 5 is an additive bank of 11 selected PDF excerpts: 6 mapped to Day 7 (mock 86–105) and 5 to Day 8 (106–125). All 117 older records, their content versions and saved attempts are preserved. There is a deliberate 19-question shortfall. Source wording, option order/count and single-answer format are preserved; every option has an explanation. See [VERSION_5_NOTES.md](VERSION_5_NOTES.md) for mappings, gaps, historical limitations and verified-key review, and [VERSION_5_SELECTION_AUDIT.json](VERSION_5_SELECTION_AUDIT.json) for all 322 dispositions. No new images are required. Only selected excerpts and the seven already-required assets ship.

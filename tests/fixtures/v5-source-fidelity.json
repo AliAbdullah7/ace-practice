@@ -1,0 +1,101 @@
+{
+  "pdfSha256": "dfb99260f18eb2b841605c448d33001ca1ff7858e3c3bedfc3231f2f22475432",
+  "preservedBankSha256": {
+    "questions.json": "7767f2f8aab6a08c9dbc327da8ffe4a0bcd06aff9507b13e3d890acf5cacba4b",
+    "questions-v2.json": "db1028dd01cf734a6a55c7127bdfac0e39aef51525dab7a209ce6fe18cee4f53",
+    "questions-v3.json": "b176fe8424f63aa31f17043d605d25eba4d1143bcc1ac2e99d2064a13dbbad74",
+    "questions-v4.json": "d9e0ff73ecc9c3b6269572d094dd058ad22b347aa8119c520a96e72be3efc0e0"
+  },
+  "questions": [
+    {
+      "number": 151,
+      "pages": [
+        101
+      ],
+      "printedAnswer": "A",
+      "sha256": "9c4892f17a7c79ad2a4232450d9abc7c7177fe777b366c15204cb68a419549ce"
+    },
+    {
+      "number": 162,
+      "pages": [
+        108
+      ],
+      "printedAnswer": "C",
+      "sha256": "ee483e726adf1339c7d093788d3c12d4ba3ffc9840e7af76513fe6bdbe0c359d"
+    },
+    {
+      "number": 158,
+      "pages": [
+        105,
+        106
+      ],
+      "printedAnswer": "C",
+      "sha256": "32d517d9ccc975900f876527c965aea7e1e6987a417c6319dce72548c391ff49"
+    },
+    {
+      "number": 175,
+      "pages": [
+        114
+      ],
+      "printedAnswer": "B",
+      "sha256": "85f8935c312317632952d570c19040a865e2831033e976da84a027e370106ed8"
+    },
+    {
+      "number": 169,
+      "pages": [
+        112
+      ],
+      "printedAnswer": "C",
+      "sha256": "be5dd84caf157dfae327a660e2c80862ce668510ed3fcb6bfe8f52f9e07888d2"
+    },
+    {
+      "number": 183,
+      "pages": [
+        118
+      ],
+      "printedAnswer": "B",
+      "sha256": "cd1e52c08addf9a533703065d68f8f038d03ced2a711f53bef59b03dd19d13c4"
+    },
+    {
+      "number": 181,
+      "pages": [
+        117
+      ],
+      "printedAnswer": "B",
+      "sha256": "7c255ae65f65464d1ad11ea04f5f66a1bbc45564a449326cfb53cd2854d0f5df"
+    },
+    {
+      "number": 184,
+      "pages": [
+        118
+      ],
+      "printedAnswer": "A",
+      "sha256": "ada61e6ba4b346ec627948726160dd6b208be2dcf679a13e56ce2b3ac96347bd"
+    },
+    {
+      "number": 248,
+      "pages": [
+        149,
+        150
+      ],
+      "printedAnswer": "D",
+      "sha256": "4cc186b68d9236fb51068786d528089414e5ae0b4c0daa1e2c133de736991aeb"
+    },
+    {
+      "number": 292,
+      "pages": [
+        173
+      ],
+      "printedAnswer": "D",
+      "sha256": "41c6992d1e4aae0939094d12323db906166a7775b7879836b279e879319b3261"
+    },
+    {
+      "number": 253,
+      "pages": [
+        152
+      ],
+      "printedAnswer": "A",
+      "sha256": "a1c8efd66b87c003fc2d1868399ab4f80289925620d0528490c5033d9040ee47"
+    }
+  ]
+}

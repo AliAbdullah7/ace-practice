@@ -1,0 +1,2490 @@
+{
+  "reviewed": "2026-12-02",
+  "sourceQuestionCount": 322,
+  "sourcePhysicalPages": 202,
+  "sourceSha256": "dfb99260f18eb2b841605c448d33001ca1ff7858e3c3bedfc3231f2f22475432",
+  "comparison": {
+    "mockRange": [
+      1,
+      125
+    ],
+    "existingVersions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "existingQuestionCount": 117,
+    "mockReviewSha256": "02c5f3d819e8da02c18ecd471cc338b95df569835671298a3535848a1901a086"
+  },
+  "target": 30,
+  "selected": 11,
+  "shortfall": 19,
+  "dayDistribution": {
+    "7": 6,
+    "8": 5
+  },
+  "summary": {
+    "mock-repeat": 92,
+    "already-used": 77,
+    "outside-task-scope": 83,
+    "near-duplicate": 52,
+    "selected": 11,
+    "invalid-or-ambiguous": 7
+  },
+  "selectedComparison": [
+    {
+      "pdfQuestion": 151,
+      "closestPriorPractice": "mock 87; V3 PDF 225/201",
+      "materialDifference": "Outbound default-deny and priority exceptions, rather than opening inbound service ports or selecting allowed source tiers."
+    },
+    {
+      "pdfQuestion": 158,
+      "closestPriorPractice": "mock 102; V1 custom-role copy",
+      "materialDifference": "Freeze the explicit production permission set against future Google changes, with project-only grant scope; not removal of dataset deletion or copying a role."
+    },
+    {
+      "pdfQuestion": 162,
+      "closestPriorPractice": "mock 119; V3 PDF 41",
+      "materialDifference": "Recurring incremental synchronization of newly arriving files; not one-time ETL staging or parallel transfer of one large object."
+    },
+    {
+      "pdfQuestion": 169,
+      "closestPriorPractice": "mock 91; V4 PDF 312; V3 PDF 63",
+      "materialDifference": "Dynamic BGP and single-tunnel failover capacity for a hybrid site; not choosing VPN, a cloud landing zone or private API VIP/DNS routing."
+    },
+    {
+      "pdfQuestion": 175,
+      "closestPriorPractice": "mock 124/98; V3 PDF 67",
+      "materialDifference": "Choose the regional CPU capacity-response threshold and fast remediation; not automate a predictable schedule, redesign table keys or grant Monitoring access."
+    },
+    {
+      "pdfQuestion": 181,
+      "closestPriorPractice": "mock 90/92; V2 PDF 154; V3 PDF 90",
+      "materialDifference": "Immediately reclassify existing objects and set future upload defaults, rather than schedule age-based version transitions or choose archive locations."
+    },
+    {
+      "pdfQuestion": 183,
+      "closestPriorPractice": "mock 122/13; V2 PDF 226; V1 packaged software",
+      "materialDifference": "Distinguish a managed database with provider support terms from self-hosting the same database; not just fastest installation of a preconfigured VM package."
+    },
+    {
+      "pdfQuestion": 184,
+      "closestPriorPractice": "mock 109/105; V4 PDF 229",
+      "materialDifference": "Resolve unmanaged account ownership/conflicts before managed provisioning; not select AD synchronization, SSO federation or scale group membership."
+    },
+    {
+      "pdfQuestion": 248,
+      "closestPriorPractice": "mock 102/104; V1 custom-role copy; selected PDF 158",
+      "materialDifference": "Maintain one organization-scoped definition and inherited group grants across projects; not copy independent project definitions, select Browser, or freeze one production grant."
+    },
+    {
+      "pdfQuestion": 253,
+      "closestPriorPractice": "mock 86/95/123; V1 audit investigation; V4 PDF 299",
+      "materialDifference": "Build continuing administrative-change detection from audit entries; not retrieve one historic action, alert on an existing CPU metric or stream logs to SaaS."
+    },
+    {
+      "pdfQuestion": 292,
+      "closestPriorPractice": "mock 119; V3 PDF 41; selected PDF 162",
+      "materialDifference": "Managed bulk selected-file movement under a bandwidth limit, rather than scheduled CLI sync for new arrivals or one-file upload parallelism."
+    }
+  ],
+  "decisions": [
+    {
+      "pdfQuestion": 1,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 1, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 1"
+      ]
+    },
+    {
+      "pdfQuestion": 2,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 2, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 2"
+      ]
+    },
+    {
+      "pdfQuestion": 3,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 3, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 3"
+      ]
+    },
+    {
+      "pdfQuestion": 4,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 4, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 4"
+      ]
+    },
+    {
+      "pdfQuestion": 5,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 5, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 5"
+      ]
+    },
+    {
+      "pdfQuestion": 6,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 6, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 6"
+      ]
+    },
+    {
+      "pdfQuestion": 7,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 7, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 7"
+      ]
+    },
+    {
+      "pdfQuestion": 8,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 8, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 8"
+      ]
+    },
+    {
+      "pdfQuestion": 9,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 9, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 9"
+      ]
+    },
+    {
+      "pdfQuestion": 10,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 10, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 10"
+      ]
+    },
+    {
+      "pdfQuestion": 11,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 11, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 11"
+      ]
+    },
+    {
+      "pdfQuestion": 12,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 12, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 12"
+      ]
+    },
+    {
+      "pdfQuestion": 13,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 13, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 13"
+      ]
+    },
+    {
+      "pdfQuestion": 14,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 14, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 14"
+      ]
+    },
+    {
+      "pdfQuestion": 15,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 15, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 15"
+      ]
+    },
+    {
+      "pdfQuestion": 16,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 16, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 16"
+      ]
+    },
+    {
+      "pdfQuestion": 17,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 17, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 17"
+      ]
+    },
+    {
+      "pdfQuestion": 18,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 18, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 18"
+      ]
+    },
+    {
+      "pdfQuestion": 19,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 19, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 19"
+      ]
+    },
+    {
+      "pdfQuestion": 20,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 20, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 20"
+      ]
+    },
+    {
+      "pdfQuestion": 21,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 21, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 21"
+      ]
+    },
+    {
+      "pdfQuestion": 22,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 22, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 22"
+      ]
+    },
+    {
+      "pdfQuestion": 23,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 23, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 23"
+      ]
+    },
+    {
+      "pdfQuestion": 24,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 24, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 24"
+      ]
+    },
+    {
+      "pdfQuestion": 25,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 25, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 25"
+      ]
+    },
+    {
+      "pdfQuestion": 26,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 26, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 26"
+      ]
+    },
+    {
+      "pdfQuestion": 27,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 27, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 27"
+      ]
+    },
+    {
+      "pdfQuestion": 28,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 28, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 28"
+      ]
+    },
+    {
+      "pdfQuestion": 29,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 29, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 29"
+      ]
+    },
+    {
+      "pdfQuestion": 30,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 30, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 30"
+      ]
+    },
+    {
+      "pdfQuestion": 31,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 31, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 31"
+      ]
+    },
+    {
+      "pdfQuestion": 32,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 32, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 32"
+      ]
+    },
+    {
+      "pdfQuestion": 33,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 33, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 33"
+      ]
+    },
+    {
+      "pdfQuestion": 34,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 34, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 34"
+      ]
+    },
+    {
+      "pdfQuestion": 35,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 35, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 35"
+      ]
+    },
+    {
+      "pdfQuestion": 36,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 36, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 36"
+      ]
+    },
+    {
+      "pdfQuestion": 37,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 37, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 37"
+      ]
+    },
+    {
+      "pdfQuestion": 38,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 38, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 38"
+      ]
+    },
+    {
+      "pdfQuestion": 39,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 39, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 39"
+      ]
+    },
+    {
+      "pdfQuestion": 40,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 40, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 40"
+      ]
+    },
+    {
+      "pdfQuestion": 41,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 41"
+      ]
+    },
+    {
+      "pdfQuestion": 42,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 42"
+      ]
+    },
+    {
+      "pdfQuestion": 43,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 43"
+      ]
+    },
+    {
+      "pdfQuestion": 44,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 44, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 44"
+      ]
+    },
+    {
+      "pdfQuestion": 45,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 45"
+      ]
+    },
+    {
+      "pdfQuestion": 46,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 46, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 46"
+      ]
+    },
+    {
+      "pdfQuestion": 47,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 47"
+      ]
+    },
+    {
+      "pdfQuestion": 48,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 48"
+      ]
+    },
+    {
+      "pdfQuestion": 49,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 49"
+      ]
+    },
+    {
+      "pdfQuestion": 50,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 50, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 50"
+      ]
+    },
+    {
+      "pdfQuestion": 51,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 51"
+      ]
+    },
+    {
+      "pdfQuestion": 52,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 52, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 52"
+      ]
+    },
+    {
+      "pdfQuestion": 53,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 53, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 53"
+      ]
+    },
+    {
+      "pdfQuestion": 54,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 54"
+      ]
+    },
+    {
+      "pdfQuestion": 55,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 55"
+      ]
+    },
+    {
+      "pdfQuestion": 56,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 56, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 56"
+      ]
+    },
+    {
+      "pdfQuestion": 57,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 57"
+      ]
+    },
+    {
+      "pdfQuestion": 58,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 58, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 58"
+      ]
+    },
+    {
+      "pdfQuestion": 59,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 59"
+      ]
+    },
+    {
+      "pdfQuestion": 60,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 60"
+      ]
+    },
+    {
+      "pdfQuestion": 61,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 61"
+      ]
+    },
+    {
+      "pdfQuestion": 62,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 62"
+      ]
+    },
+    {
+      "pdfQuestion": 63,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 63"
+      ]
+    },
+    {
+      "pdfQuestion": 64,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 64"
+      ]
+    },
+    {
+      "pdfQuestion": 65,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 65"
+      ]
+    },
+    {
+      "pdfQuestion": 66,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 66, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 66"
+      ]
+    },
+    {
+      "pdfQuestion": 67,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 67"
+      ]
+    },
+    {
+      "pdfQuestion": 68,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 68"
+      ]
+    },
+    {
+      "pdfQuestion": 69,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 69"
+      ]
+    },
+    {
+      "pdfQuestion": 70,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 70"
+      ]
+    },
+    {
+      "pdfQuestion": 71,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 71, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 71"
+      ]
+    },
+    {
+      "pdfQuestion": 72,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 72"
+      ]
+    },
+    {
+      "pdfQuestion": 73,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 73"
+      ]
+    },
+    {
+      "pdfQuestion": 74,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 74, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 74"
+      ]
+    },
+    {
+      "pdfQuestion": 75,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 75"
+      ]
+    },
+    {
+      "pdfQuestion": 76,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 76, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 76"
+      ]
+    },
+    {
+      "pdfQuestion": 77,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 77, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 77"
+      ]
+    },
+    {
+      "pdfQuestion": 78,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 78, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 78"
+      ]
+    },
+    {
+      "pdfQuestion": 79,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 79, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 79"
+      ]
+    },
+    {
+      "pdfQuestion": 80,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 80, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 80"
+      ]
+    },
+    {
+      "pdfQuestion": 81,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 81, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 81"
+      ]
+    },
+    {
+      "pdfQuestion": 82,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 82, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 82"
+      ]
+    },
+    {
+      "pdfQuestion": 83,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 83, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 83"
+      ]
+    },
+    {
+      "pdfQuestion": 84,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 84, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 84"
+      ]
+    },
+    {
+      "pdfQuestion": 85,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 85, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 85"
+      ]
+    },
+    {
+      "pdfQuestion": 86,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 86, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 86"
+      ]
+    },
+    {
+      "pdfQuestion": 87,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 87, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 87"
+      ]
+    },
+    {
+      "pdfQuestion": 88,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 88, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 88"
+      ]
+    },
+    {
+      "pdfQuestion": 89,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 89, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 89"
+      ]
+    },
+    {
+      "pdfQuestion": 90,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 90"
+      ]
+    },
+    {
+      "pdfQuestion": 91,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 91, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 91"
+      ]
+    },
+    {
+      "pdfQuestion": 92,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 92, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 92"
+      ]
+    },
+    {
+      "pdfQuestion": 93,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 93, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 93"
+      ]
+    },
+    {
+      "pdfQuestion": 94,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 94"
+      ]
+    },
+    {
+      "pdfQuestion": 95,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 95, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 95"
+      ]
+    },
+    {
+      "pdfQuestion": 96,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 96, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 96"
+      ]
+    },
+    {
+      "pdfQuestion": 97,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 97, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 97"
+      ]
+    },
+    {
+      "pdfQuestion": 98,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 98, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 98"
+      ]
+    },
+    {
+      "pdfQuestion": 99,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 99, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 99"
+      ]
+    },
+    {
+      "pdfQuestion": 100,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 100, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 100"
+      ]
+    },
+    {
+      "pdfQuestion": 101,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 101, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 101"
+      ]
+    },
+    {
+      "pdfQuestion": 102,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 102, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 102"
+      ]
+    },
+    {
+      "pdfQuestion": 103,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 103, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 103"
+      ]
+    },
+    {
+      "pdfQuestion": 104,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 104, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 104"
+      ]
+    },
+    {
+      "pdfQuestion": 105,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 105, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 105"
+      ]
+    },
+    {
+      "pdfQuestion": 106,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 106, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 106"
+      ]
+    },
+    {
+      "pdfQuestion": 107,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 107"
+      ]
+    },
+    {
+      "pdfQuestion": 108,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 108"
+      ]
+    },
+    {
+      "pdfQuestion": 109,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 109, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 109"
+      ]
+    },
+    {
+      "pdfQuestion": 110,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 110"
+      ]
+    },
+    {
+      "pdfQuestion": 111,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 111"
+      ]
+    },
+    {
+      "pdfQuestion": 112,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 112, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 112"
+      ]
+    },
+    {
+      "pdfQuestion": 113,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 113"
+      ]
+    },
+    {
+      "pdfQuestion": 114,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 114, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 114"
+      ]
+    },
+    {
+      "pdfQuestion": 115,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 115, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 115"
+      ]
+    },
+    {
+      "pdfQuestion": 116,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 116, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 116"
+      ]
+    },
+    {
+      "pdfQuestion": 117,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 117, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 117"
+      ]
+    },
+    {
+      "pdfQuestion": 118,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 118, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 118"
+      ]
+    },
+    {
+      "pdfQuestion": 119,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 119, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 119"
+      ]
+    },
+    {
+      "pdfQuestion": 120,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 120"
+      ]
+    },
+    {
+      "pdfQuestion": 121,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 121, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 121"
+      ]
+    },
+    {
+      "pdfQuestion": 122,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 122, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 122"
+      ]
+    },
+    {
+      "pdfQuestion": 123,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 123, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 123"
+      ]
+    },
+    {
+      "pdfQuestion": 124,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 124, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 124"
+      ]
+    },
+    {
+      "pdfQuestion": 125,
+      "decision": "mock-repeat",
+      "reason": "Same source scenario and decision as mock 125, inside the required mock 1–125 comparison range. No direct mock repetition is published.",
+      "comparisonRefs": [
+        "mock 125"
+      ]
+    },
+    {
+      "pdfQuestion": 126,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 126"
+      ]
+    },
+    {
+      "pdfQuestion": 127,
+      "decision": "outside-task-scope",
+      "reason": "Tests a load-balancer, DNS-record or session-routing design rather than firewall port control, hybrid VPN configuration or another task in mock 86–125."
+    },
+    {
+      "pdfQuestion": 128,
+      "decision": "outside-task-scope",
+      "reason": "Tests disk throughput, local SSD and storage performance configuration. Target VM tasks concern CPU sizing, deletion protection, snapshots or failed MIG creation, not disk performance."
+    },
+    {
+      "pdfQuestion": 129,
+      "decision": "near-duplicate",
+      "reason": "Exhausted primary-subnet expansion repeats mock 82; the same existing-range enlargement decision is already practiced.",
+      "comparisonRefs": [
+        "mock 82"
+      ]
+    },
+    {
+      "pdfQuestion": 130,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 130"
+      ]
+    },
+    {
+      "pdfQuestion": 131,
+      "decision": "outside-task-scope",
+      "reason": "Tests cloning a customized VM through a reusable image. This is neither recurring disaster-recovery snapshot policy in mock 112 nor failed MIG instance creation in mock 121."
+    },
+    {
+      "pdfQuestion": 132,
+      "decision": "outside-task-scope",
+      "reason": "Tests application/dashboard incident diagnosis, rather than historical audit attribution or designing the target threshold notification. A Logging or BigQuery service match alone is insufficient."
+    },
+    {
+      "pdfQuestion": 133,
+      "decision": "near-duplicate",
+      "reason": "Cross-project workload access repeats granting the source service account access at the destination resource, already in mock 36/116 and V2 PDF 130.",
+      "comparisonRefs": [
+        "mock 36,116",
+        "V2 PDF 130"
+      ]
+    },
+    {
+      "pdfQuestion": 134,
+      "decision": "near-duplicate",
+      "reason": "Attached workload identity and least-privilege resource grants repeat the VM credential decisions in V1 and V2; different API or pipeline names do not make a new decision.",
+      "comparisonRefs": [
+        "V1 VM service account",
+        "V2 PDF 187,177"
+      ]
+    },
+    {
+      "pdfQuestion": 135,
+      "decision": "outside-task-scope",
+      "reason": "Tests project/API initialization for new compute or database resources; no Day 7/8 task asks for this provisioning prerequisite."
+    },
+    {
+      "pdfQuestion": 136,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 136"
+      ]
+    },
+    {
+      "pdfQuestion": 137,
+      "decision": "near-duplicate",
+      "reason": "Quick Marketplace installation of Jenkins repeats mock 13 and V1 packaged-software installation; no managed database support constraint changes that decision.",
+      "comparisonRefs": [
+        "mock 13",
+        "V1 Marketplace"
+      ]
+    },
+    {
+      "pdfQuestion": 138,
+      "decision": "outside-task-scope",
+      "reason": "Tests default zone or cluster properties rather than multi-project CLI configuration. Does not add a relevant task beyond the already-used named-configuration workflow."
+    },
+    {
+      "pdfQuestion": 139,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 140,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 140"
+      ]
+    },
+    {
+      "pdfQuestion": 141,
+      "decision": "near-duplicate",
+      "reason": "Billing exports and dashboard/SQL analysis repeat V1 billing analytics and V2 PDF 220. A cross-account dashboard or a different chart does not add a distinct export decision.",
+      "comparisonRefs": [
+        "mock 17",
+        "V2 PDF 220"
+      ]
+    },
+    {
+      "pdfQuestion": 142,
+      "decision": "outside-task-scope",
+      "reason": "Tests private VM reachability or IAP-based SSH. It does not configure hybrid VPN connectivity, port-rule direction or target managed-identity synchronization."
+    },
+    {
+      "pdfQuestion": 143,
+      "decision": "outside-task-scope",
+      "reason": "Tests infrastructure templates, review workflow or reconciliation/provisioning tooling. These are not the target IAM custom-role, backup, audit or existing-instance tasks."
+    },
+    {
+      "pdfQuestion": 144,
+      "decision": "near-duplicate",
+      "reason": "Scheduled disk snapshots with automatic retention repeat mock 112. Changing the backup hour or retention length does not change the backup decision.",
+      "comparisonRefs": [
+        "mock 112"
+      ]
+    },
+    {
+      "pdfQuestion": 145,
+      "decision": "near-duplicate",
+      "reason": "Fixed specialist node pools and workload placement repeat mock 81. Changing the requested hardware class does not change the placement decision.",
+      "comparisonRefs": [
+        "mock 81"
+      ]
+    },
+    {
+      "pdfQuestion": 146,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 146"
+      ]
+    },
+    {
+      "pdfQuestion": 147,
+      "decision": "outside-task-scope",
+      "reason": "Tests application/disk availability across zones. This differs from target scheduled backups and cleanup; replication or extra serving zones is not a snapshot policy."
+    },
+    {
+      "pdfQuestion": 148,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 148"
+      ]
+    },
+    {
+      "pdfQuestion": 149,
+      "decision": "near-duplicate",
+      "reason": "Exhausted primary-subnet expansion repeats mock 82; the same existing-range enlargement decision is already practiced.",
+      "comparisonRefs": [
+        "mock 82"
+      ]
+    },
+    {
+      "pdfQuestion": 150,
+      "decision": "near-duplicate",
+      "reason": "Interruptible fault-tolerant batch compute repeats mock 44 and V2 PDF 303; no new requirement changes the purchasing decision.",
+      "comparisonRefs": [
+        "mock 44",
+        "V2 PDF 303"
+      ]
+    },
+    {
+      "pdfQuestion": 151,
+      "decision": "selected",
+      "reason": "Restrict outbound ports; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 7,
+      "conceptRefs": [
+        87
+      ],
+      "pages": [
+        101
+      ]
+    },
+    {
+      "pdfQuestion": 152,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 152"
+      ]
+    },
+    {
+      "pdfQuestion": 153,
+      "decision": "outside-task-scope",
+      "reason": "Tests event-triggered code execution after an upload. Target mock 119 asks how to stage source files, not how to invoke a function from a bucket event."
+    },
+    {
+      "pdfQuestion": 154,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 154"
+      ]
+    },
+    {
+      "pdfQuestion": 155,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 155"
+      ]
+    },
+    {
+      "pdfQuestion": 156,
+      "decision": "near-duplicate",
+      "reason": "A budget scoped separately to each sandbox repeats mock 88 project-scoped cost alerts. Repeating that setup for ten projects is not a distinct budget decision.",
+      "comparisonRefs": [
+        "mock 88"
+      ]
+    },
+    {
+      "pdfQuestion": 157,
+      "decision": "near-duplicate",
+      "reason": "Accidental VM deletion protection repeats mock 101; the same action is offered under different wording.",
+      "comparisonRefs": [
+        "mock 101"
+      ]
+    },
+    {
+      "pdfQuestion": 158,
+      "decision": "selected",
+      "reason": "Keep production permissions explicit; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 7,
+      "conceptRefs": [
+        102
+      ],
+      "pages": [
+        105,
+        106
+      ]
+    },
+    {
+      "pdfQuestion": 159,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 159"
+      ]
+    },
+    {
+      "pdfQuestion": 160,
+      "decision": "near-duplicate",
+      "reason": "Storage Data Access recording plus auditor log viewing combines already-practiced V3 PDF 155 and V2 PDF 113 decisions.",
+      "comparisonRefs": [
+        "V3 PDF 155",
+        "V2 PDF 113"
+      ]
+    },
+    {
+      "pdfQuestion": 161,
+      "decision": "near-duplicate",
+      "reason": "Cross-project workload access repeats granting the source service account access at the destination resource, already in mock 36/116 and V2 PDF 130.",
+      "comparisonRefs": [
+        "mock 36,116",
+        "V2 PDF 130"
+      ]
+    },
+    {
+      "pdfQuestion": 162,
+      "decision": "selected",
+      "reason": "Synchronize newly arriving local files; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 8,
+      "conceptRefs": [
+        119
+      ],
+      "pages": [
+        108
+      ]
+    },
+    {
+      "pdfQuestion": 163,
+      "decision": "near-duplicate",
+      "reason": "Container hosting on managed scale-to-zero compute repeats V3 PDF 65. Different application names do not introduce a new runtime decision.",
+      "comparisonRefs": [
+        "V3 PDF 65"
+      ]
+    },
+    {
+      "pdfQuestion": 164,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 164"
+      ]
+    },
+    {
+      "pdfQuestion": 165,
+      "decision": "outside-task-scope",
+      "reason": "Tests application/dashboard incident diagnosis, rather than historical audit attribution or designing the target threshold notification. A Logging or BigQuery service match alone is insufficient."
+    },
+    {
+      "pdfQuestion": 166,
+      "decision": "outside-task-scope",
+      "reason": "Tests long-term Cloud SQL database export retention. Target mock 112 is Compute Engine boot-disk backup automation; neither a service-name match nor generic backup language supplies the same task."
+    },
+    {
+      "pdfQuestion": 167,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 167"
+      ]
+    },
+    {
+      "pdfQuestion": 168,
+      "decision": "outside-task-scope",
+      "reason": "Tests cost attribution, hierarchy grouping or initial billing/project organization. These differ from budget alerting, billing-report viewer permissions and per-server egress notification in the target."
+    },
+    {
+      "pdfQuestion": 169,
+      "decision": "selected",
+      "reason": "HA hybrid routing and failover capacity; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 7,
+      "conceptRefs": [
+        91
+      ],
+      "pages": [
+        112
+      ]
+    },
+    {
+      "pdfQuestion": 170,
+      "decision": "outside-task-scope",
+      "reason": "Tests continually accessed Standard data placement, rather than the target versioned/monthly or annual archive class and lifecycle requirements."
+    },
+    {
+      "pdfQuestion": 171,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 172,
+      "decision": "outside-task-scope",
+      "reason": "Tests independent project organization for separate teams, rather than the explicit development-to-production network-isolation operation in mock 110."
+    },
+    {
+      "pdfQuestion": 173,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 173"
+      ]
+    },
+    {
+      "pdfQuestion": 174,
+      "decision": "near-duplicate",
+      "reason": "Fixed specialist node pools and workload placement repeat mock 81. Changing the requested hardware class does not change the placement decision.",
+      "comparisonRefs": [
+        "mock 81"
+      ]
+    },
+    {
+      "pdfQuestion": 175,
+      "decision": "selected",
+      "reason": "Spanner capacity response to CPU pressure; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 8,
+      "conceptRefs": [
+        124
+      ],
+      "pages": [
+        114
+      ]
+    },
+    {
+      "pdfQuestion": 176,
+      "decision": "outside-task-scope",
+      "reason": "Tests guest OS patch visibility; API Admin Activity does not establish arbitrary in-guest package changes. Avoid substituting guest logs for the target service-account/IAM administrative audit task."
+    },
+    {
+      "pdfQuestion": 177,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 177"
+      ]
+    },
+    {
+      "pdfQuestion": 178,
+      "decision": "near-duplicate",
+      "reason": "One monitoring view across projects repeats mock 32 and V2 PDF 140; project count and metric names do not change the metrics-scope decision.",
+      "comparisonRefs": [
+        "V2 PDF 140",
+        "mock 32"
+      ]
+    },
+    {
+      "pdfQuestion": 179,
+      "decision": "near-duplicate",
+      "reason": "Combines directory synchronization and SAML federation already asked directly by mock 109 and 105; no new migration constraint changes either decision.",
+      "comparisonRefs": [
+        "mock 105,109"
+      ]
+    },
+    {
+      "pdfQuestion": 180,
+      "decision": "outside-task-scope",
+      "reason": "Tests private VM reachability or IAP-based SSH. It does not configure hybrid VPN connectivity, port-rule direction or target managed-identity synchronization."
+    },
+    {
+      "pdfQuestion": 181,
+      "decision": "selected",
+      "reason": "Change existing and future object classes; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 7,
+      "conceptRefs": [
+        90,
+        92
+      ],
+      "pages": [
+        117
+      ]
+    },
+    {
+      "pdfQuestion": 182,
+      "decision": "outside-task-scope",
+      "reason": "Tests cost attribution, hierarchy grouping or initial billing/project organization. These differ from budget alerting, billing-report viewer permissions and per-server egress notification in the target."
+    },
+    {
+      "pdfQuestion": 183,
+      "decision": "selected",
+      "reason": "Managed Marketplace database versus self-hosting; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 8,
+      "conceptRefs": [
+        122
+      ],
+      "pages": [
+        118
+      ]
+    },
+    {
+      "pdfQuestion": 184,
+      "decision": "selected",
+      "reason": "Bring unmanaged identities under company control; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 8,
+      "conceptRefs": [
+        109
+      ],
+      "pages": [
+        118
+      ]
+    },
+    {
+      "pdfQuestion": 185,
+      "decision": "outside-task-scope",
+      "reason": "Tests project/API initialization for new compute or database resources; no Day 7/8 task asks for this provisioning prerequisite."
+    },
+    {
+      "pdfQuestion": 186,
+      "decision": "outside-task-scope",
+      "reason": "Tests default zone or cluster properties rather than multi-project CLI configuration. Does not add a relevant task beyond the already-used named-configuration workflow."
+    },
+    {
+      "pdfQuestion": 187,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 187"
+      ]
+    },
+    {
+      "pdfQuestion": 188,
+      "decision": "near-duplicate",
+      "reason": "CLI named-configuration switching repeats mock 21/46/120 and V2 PDF 120; creating a bucket does not change the context-selection decision.",
+      "comparisonRefs": [
+        "mock 21,46,120",
+        "V2 PDF 120"
+      ]
+    },
+    {
+      "pdfQuestion": 189,
+      "decision": "invalid-or-ambiguous",
+      "reason": "Current CLI auth login with a credential file and activate-service-account with a key file can both authenticate the supplied key. Preserve the original single-answer format by excluding the ambiguity.",
+      "comparisonRefs": [
+        "V4 prior exclusion review"
+      ]
+    },
+    {
+      "pdfQuestion": 190,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 190"
+      ]
+    },
+    {
+      "pdfQuestion": 191,
+      "decision": "near-duplicate",
+      "reason": "Inspecting current IAM role assignments repeats the current-policy inspection in V2 PDF 148 and mock 34; not new historical-access investigation.",
+      "comparisonRefs": [
+        "mock 34",
+        "V2 PDF 148"
+      ]
+    },
+    {
+      "pdfQuestion": 192,
+      "decision": "outside-task-scope",
+      "reason": "Tests DNS indirection for an already-connected hybrid application after an endpoint address change. Target mock 91 asks to establish private hybrid connectivity, not manage DNS names."
+    },
+    {
+      "pdfQuestion": 193,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 193"
+      ]
+    },
+    {
+      "pdfQuestion": 194,
+      "decision": "near-duplicate",
+      "reason": "Percentage canary traffic splitting repeats mock 56/76 and V3 PDF 167, including the same decision under a different managed runtime.",
+      "comparisonRefs": [
+        "mock 56,76",
+        "V3 PDF 167"
+      ]
+    },
+    {
+      "pdfQuestion": 195,
+      "decision": "outside-task-scope",
+      "reason": "Tests a load-balancer, DNS-record or session-routing design rather than firewall port control, hybrid VPN configuration or another task in mock 86–125."
+    },
+    {
+      "pdfQuestion": 196,
+      "decision": "near-duplicate",
+      "reason": "Application-error log metric plus an alert competes with selected PDF 253. Retain the administrative-change variant, which directly extends target mock 86/95 into ongoing monitoring.",
+      "comparisonRefs": [
+        "selected PDF 253",
+        "mock 86,95"
+      ]
+    },
+    {
+      "pdfQuestion": 197,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 198,
+      "decision": "near-duplicate",
+      "reason": "Memory-dominant machine selection repeats V3 PDF 62. Changing the application to an ERP database does not establish a new sizing operation.",
+      "comparisonRefs": [
+        "V3 PDF 62"
+      ]
+    },
+    {
+      "pdfQuestion": 199,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 200,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 200"
+      ]
+    },
+    {
+      "pdfQuestion": 201,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 201"
+      ]
+    },
+    {
+      "pdfQuestion": 202,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 202"
+      ]
+    },
+    {
+      "pdfQuestion": 203,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 204,
+      "decision": "near-duplicate",
+      "reason": "CLI named-configuration switching repeats mock 21/46/120 and V2 PDF 120; creating a bucket does not change the context-selection decision.",
+      "comparisonRefs": [
+        "mock 21,46,120",
+        "V2 PDF 120"
+      ]
+    },
+    {
+      "pdfQuestion": 205,
+      "decision": "near-duplicate",
+      "reason": "Age-based object deletion or storage-class lifecycle transitions repeat V1 lifecycle rules, V2 PDF 154 and mock 18/90. No immediate existing-object/default distinction like selected PDF 181.",
+      "comparisonRefs": [
+        "mock 18,90",
+        "V2 PDF 154"
+      ]
+    },
+    {
+      "pdfQuestion": 206,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 206"
+      ]
+    },
+    {
+      "pdfQuestion": 207,
+      "decision": "outside-task-scope",
+      "reason": "Tests event-triggered code execution after an upload. Target mock 119 asks how to stage source files, not how to invoke a function from a bucket event."
+    },
+    {
+      "pdfQuestion": 208,
+      "decision": "near-duplicate",
+      "reason": "Age-based object deletion or storage-class lifecycle transitions repeat V1 lifecycle rules, V2 PDF 154 and mock 18/90. No immediate existing-object/default distinction like selected PDF 181.",
+      "comparisonRefs": [
+        "mock 18,90",
+        "V2 PDF 154"
+      ]
+    },
+    {
+      "pdfQuestion": 209,
+      "decision": "outside-task-scope",
+      "reason": "Tests a load-balancer, DNS-record or session-routing design rather than firewall port control, hybrid VPN configuration or another task in mock 86–125."
+    },
+    {
+      "pdfQuestion": 210,
+      "decision": "outside-task-scope",
+      "reason": "Tests automatic SSH key setup through gcloud compute ssh. No target Day 7/8 task asks for first-time Linux SSH authentication; OS Login and external-key access already exist in earlier versions."
+    },
+    {
+      "pdfQuestion": 211,
+      "decision": "outside-task-scope",
+      "reason": "Tests infrastructure templates, review workflow or reconciliation/provisioning tooling. These are not the target IAM custom-role, backup, audit or existing-instance tasks."
+    },
+    {
+      "pdfQuestion": 212,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 213,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 214,
+      "decision": "invalid-or-ambiguous",
+      "reason": "Both offered managed consumer runtimes can now satisfy the unchanged serverless Pub/Sub and scale-to-zero requirements; no unique single-answer discriminator remains.",
+      "comparisonRefs": [
+        "V4 prior exclusion review"
+      ]
+    },
+    {
+      "pdfQuestion": 215,
+      "decision": "near-duplicate",
+      "reason": "Cross-project container image pull permissions repeat mock 71. The source also uses historical Container Registry naming; neither fact adds a Day 7/8 task.",
+      "comparisonRefs": [
+        "mock 71"
+      ]
+    },
+    {
+      "pdfQuestion": 216,
+      "decision": "near-duplicate",
+      "reason": "Expiring supplier access through signed URLs repeats mock 29 and V2 PDF 159; changing the expiration duration is not a new access decision.",
+      "comparisonRefs": [
+        "mock 29",
+        "V2 PDF 159"
+      ]
+    },
+    {
+      "pdfQuestion": 217,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 217"
+      ]
+    },
+    {
+      "pdfQuestion": 218,
+      "decision": "outside-task-scope",
+      "reason": "Tests a load-balancer, DNS-record or session-routing design rather than firewall port control, hybrid VPN configuration or another task in mock 86–125."
+    },
+    {
+      "pdfQuestion": 219,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 220,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 220"
+      ]
+    },
+    {
+      "pdfQuestion": 221,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 221"
+      ]
+    },
+    {
+      "pdfQuestion": 222,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 222"
+      ]
+    },
+    {
+      "pdfQuestion": 223,
+      "decision": "outside-task-scope",
+      "reason": "Tests organization-wide resource-location constraints. The target geographic requirement is choosing archival Storage placement, not deploying a resource-governance policy."
+    },
+    {
+      "pdfQuestion": 224,
+      "decision": "outside-task-scope",
+      "reason": "Tests a load-balancer, DNS-record or session-routing design rather than firewall port control, hybrid VPN configuration or another task in mock 86–125."
+    },
+    {
+      "pdfQuestion": 225,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 225"
+      ]
+    },
+    {
+      "pdfQuestion": 226,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 226"
+      ]
+    },
+    {
+      "pdfQuestion": 227,
+      "decision": "outside-task-scope",
+      "reason": "Tests cost attribution, hierarchy grouping or initial billing/project organization. These differ from budget alerting, billing-report viewer permissions and per-server egress notification in the target."
+    },
+    {
+      "pdfQuestion": 228,
+      "decision": "outside-task-scope",
+      "reason": "Tests initial CLI usage or safe proxy configuration, not multi-project configuration switching or the Ubuntu-managed emulator installation in the target."
+    },
+    {
+      "pdfQuestion": 229,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 229"
+      ]
+    },
+    {
+      "pdfQuestion": 230,
+      "decision": "near-duplicate",
+      "reason": "Container hosting on managed scale-to-zero compute repeats V3 PDF 65. Different application names do not introduce a new runtime decision.",
+      "comparisonRefs": [
+        "V3 PDF 65"
+      ]
+    },
+    {
+      "pdfQuestion": 231,
+      "decision": "near-duplicate",
+      "reason": "Group-based secure Linux VM access repeats OS Login in V1 and V2 PDF 307. No target Day 7/8 task justifies a further copy.",
+      "comparisonRefs": [
+        "V2 PDF 307"
+      ]
+    },
+    {
+      "pdfQuestion": 232,
+      "decision": "outside-task-scope",
+      "reason": "Tests application/disk availability across zones. This differs from target scheduled backups and cleanup; replication or extra serving zones is not a snapshot policy."
+    },
+    {
+      "pdfQuestion": 233,
+      "decision": "outside-task-scope",
+      "reason": "Tests one predefined Compute-only administrator role. Target service-account administration is a different permission set, while target custom roles add deletion/support-level constraints; same IAM service alone is insufficient."
+    },
+    {
+      "pdfQuestion": 234,
+      "decision": "near-duplicate",
+      "reason": "Container hosting on managed scale-to-zero compute repeats V3 PDF 65. Different application names do not introduce a new runtime decision.",
+      "comparisonRefs": [
+        "V3 PDF 65"
+      ]
+    },
+    {
+      "pdfQuestion": 235,
+      "decision": "outside-task-scope",
+      "reason": "Tests Cloud Run cold-start mitigation, not any of the target runtime, backup, IAM or alerting decisions."
+    },
+    {
+      "pdfQuestion": 236,
+      "decision": "outside-task-scope",
+      "reason": "Tests infrastructure templates, review workflow or reconciliation/provisioning tooling. These are not the target IAM custom-role, backup, audit or existing-instance tasks."
+    },
+    {
+      "pdfQuestion": 237,
+      "decision": "outside-task-scope",
+      "reason": "Tests Shielded/private cluster integrity or OS vulnerability-viewer permissions. These differ from gVisor isolation for arbitrary tenant code and broad read-only project/hierarchy viewing."
+    },
+    {
+      "pdfQuestion": 238,
+      "decision": "near-duplicate",
+      "reason": "A narrow custom permission list instead of overbroad roles repeats mock 102 least-privilege custom-role selection; source spelling is also damaged. Prefer the new future-expansion and definition-reuse constraints in PDF 158/248.",
+      "comparisonRefs": [
+        "mock 102",
+        "selected PDF 158,248"
+      ]
+    },
+    {
+      "pdfQuestion": 239,
+      "decision": "outside-task-scope",
+      "reason": "Tests selecting a serverless/private application hosting architecture. Target mock 122 is procuring an existing database package, not redesigning arbitrary application runtimes."
+    },
+    {
+      "pdfQuestion": 240,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 240"
+      ]
+    },
+    {
+      "pdfQuestion": 241,
+      "decision": "outside-task-scope",
+      "reason": "Tests initial CLI usage or safe proxy configuration, not multi-project configuration switching or the Ubuntu-managed emulator installation in the target."
+    },
+    {
+      "pdfQuestion": 242,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 243,
+      "decision": "near-duplicate",
+      "reason": "Percentage canary traffic splitting repeats mock 56/76 and V3 PDF 167, including the same decision under a different managed runtime.",
+      "comparisonRefs": [
+        "mock 56,76",
+        "V3 PDF 167"
+      ]
+    },
+    {
+      "pdfQuestion": 244,
+      "decision": "outside-task-scope",
+      "reason": "Tests Shielded/private cluster integrity or OS vulnerability-viewer permissions. These differ from gVisor isolation for arbitrary tenant code and broad read-only project/hierarchy viewing."
+    },
+    {
+      "pdfQuestion": 245,
+      "decision": "outside-task-scope",
+      "reason": "Tests a mixed-source/mixed-destination migration portfolio. Target mock 119 concerns file staging; selected PDF 162/292 keep that specific operation, without adding warehouse-migration product selection."
+    },
+    {
+      "pdfQuestion": 246,
+      "decision": "outside-task-scope",
+      "reason": "Tests replacing an already-running hung MIG member. Target mock 121 is failed creation due to template/disk lifecycle; autohealing and manual recreation are already adjacent prior practice."
+    },
+    {
+      "pdfQuestion": 247,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 248,
+      "decision": "selected",
+      "reason": "Reuse a scoped permission definition across projects; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 7,
+      "conceptRefs": [
+        102,
+        104
+      ],
+      "pages": [
+        149,
+        150
+      ]
+    },
+    {
+      "pdfQuestion": 249,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 249"
+      ]
+    },
+    {
+      "pdfQuestion": 250,
+      "decision": "near-duplicate",
+      "reason": "Enabling read/write/admin-read auditing and streaming to a SIEM combines already-used V3 PDF 155 logging enablement and V4 PDF 299 sink delivery. Do not pad with a different database name.",
+      "comparisonRefs": [
+        "V3 PDF 155",
+        "V4 PDF 299"
+      ]
+    },
+    {
+      "pdfQuestion": 251,
+      "decision": "outside-task-scope",
+      "reason": "Tests hosting a short monthly binary economically, not target production CPU compatibility sizing or persistent application deletion protection."
+    },
+    {
+      "pdfQuestion": 252,
+      "decision": "near-duplicate",
+      "reason": "Copying a custom role to another hierarchy repeats the custom-role-copy operation in mock 10 and V1. An organization destination is not enough to justify repeating the copy workflow.",
+      "comparisonRefs": [
+        "mock 10",
+        "V1 custom-role copy"
+      ]
+    },
+    {
+      "pdfQuestion": 253,
+      "decision": "selected",
+      "reason": "Alert on administrative configuration changes; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 7,
+      "conceptRefs": [
+        86,
+        95
+      ],
+      "pages": [
+        152
+      ]
+    },
+    {
+      "pdfQuestion": 254,
+      "decision": "near-duplicate",
+      "reason": "Inspecting current IAM role assignments repeats the current-policy inspection in V2 PDF 148 and mock 34; not new historical-access investigation.",
+      "comparisonRefs": [
+        "mock 34",
+        "V2 PDF 148"
+      ]
+    },
+    {
+      "pdfQuestion": 255,
+      "decision": "near-duplicate",
+      "reason": "Attached workload identity and least-privilege resource grants repeat the VM credential decisions in V1 and V2; different API or pipeline names do not make a new decision.",
+      "comparisonRefs": [
+        "V1 VM service account",
+        "V2 PDF 187,177"
+      ]
+    },
+    {
+      "pdfQuestion": 256,
+      "decision": "invalid-or-ambiguous",
+      "reason": "Key-expiry policy affects new keys, not already-existing developer keys, and expiry enforcement can take days. The choices also confuse denying key creation with restricting where service accounts are created; no offered complete process meets the absolute unchanged requirements."
+    },
+    {
+      "pdfQuestion": 257,
+      "decision": "near-duplicate",
+      "reason": "External Linux consultant without Google credentials repeats V4 PDF 152 metadata-key access. A VPN connection does not change the identity decision.",
+      "comparisonRefs": [
+        "V4 PDF 152"
+      ]
+    },
+    {
+      "pdfQuestion": 258,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 258"
+      ]
+    },
+    {
+      "pdfQuestion": 259,
+      "decision": "outside-task-scope",
+      "reason": "Tests retrospective domain-wide sharing cleanup. Target mock 111 asks to admit one read-only auditor under an existing restriction, not audit/revoke all external users."
+    },
+    {
+      "pdfQuestion": 260,
+      "decision": "near-duplicate",
+      "reason": "Native metric threshold plus duration and notification repeats mock 123. Merely exchanging CPU for latency would repeat the same alert-policy decision.",
+      "comparisonRefs": [
+        "mock 123"
+      ]
+    },
+    {
+      "pdfQuestion": 261,
+      "decision": "outside-task-scope",
+      "reason": "Tests vote ingestion buffering/storage architecture, not the target file upload, catalog discovery or query quota decisions."
+    },
+    {
+      "pdfQuestion": 262,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 262"
+      ]
+    },
+    {
+      "pdfQuestion": 263,
+      "decision": "near-duplicate",
+      "reason": "Inspecting current IAM role assignments repeats the current-policy inspection in V2 PDF 148 and mock 34; not new historical-access investigation.",
+      "comparisonRefs": [
+        "mock 34",
+        "V2 PDF 148"
+      ]
+    },
+    {
+      "pdfQuestion": 264,
+      "decision": "near-duplicate",
+      "reason": "Secure HTTPS load-balanced VM hosting repeats V1 and V2 PDF 305; static content is not a new Day 7/8 decision.",
+      "comparisonRefs": [
+        "V2 PDF 305"
+      ]
+    },
+    {
+      "pdfQuestion": 265,
+      "decision": "outside-task-scope",
+      "reason": "Tests automated VM fleet scaling and availability for a growing encoding service. Target fixed 96-vCPU migration sizing is a different operation; general autoscaling is already prior practice."
+    },
+    {
+      "pdfQuestion": 266,
+      "decision": "near-duplicate",
+      "reason": "Secure HTTPS load-balanced VM hosting repeats V1 and V2 PDF 305; static content is not a new Day 7/8 decision.",
+      "comparisonRefs": [
+        "V2 PDF 305"
+      ]
+    },
+    {
+      "pdfQuestion": 267,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 268,
+      "decision": "outside-task-scope",
+      "reason": "Tests event-triggered code execution after an upload. Target mock 119 asks how to stage source files, not how to invoke a function from a bucket event."
+    },
+    {
+      "pdfQuestion": 269,
+      "decision": "invalid-or-ambiguous",
+      "reason": "The choices divide retention enforcement and versioning. No unchanged choice clearly combines five-year protection with the required retained revisions and cleanup. Do not silently add the missing control."
+    },
+    {
+      "pdfQuestion": 270,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 270"
+      ]
+    },
+    {
+      "pdfQuestion": 271,
+      "decision": "outside-task-scope",
+      "reason": "Diagnoses a quota-exceeded failure through telemetry sources. Target mock 96 asks for cost control with quotas/capacity, not diagnosis of an already-failed query. Current documentation recommends audit logs and INFORMATION_SCHEMA, so do not preserve the printed AC key as authoritative."
+    },
+    {
+      "pdfQuestion": 272,
+      "decision": "outside-task-scope",
+      "reason": "Tests Cloud SQL connection authentication, pooling or user troubleshooting. Target service-account authorization is not a substitute for database connection design or diagnosis."
+    },
+    {
+      "pdfQuestion": 273,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 274,
+      "decision": "outside-task-scope",
+      "reason": "Tests selecting a serverless/private application hosting architecture. Target mock 122 is procuring an existing database package, not redesigning arbitrary application runtimes."
+    },
+    {
+      "pdfQuestion": 275,
+      "decision": "near-duplicate",
+      "reason": "Age-based object deletion or storage-class lifecycle transitions repeat V1 lifecycle rules, V2 PDF 154 and mock 18/90. No immediate existing-object/default distinction like selected PDF 181.",
+      "comparisonRefs": [
+        "mock 18,90",
+        "V2 PDF 154"
+      ]
+    },
+    {
+      "pdfQuestion": 276,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 276"
+      ]
+    },
+    {
+      "pdfQuestion": 277,
+      "decision": "near-duplicate",
+      "reason": "Exhausted primary-subnet expansion repeats mock 82; the same existing-range enlargement decision is already practiced.",
+      "comparisonRefs": [
+        "mock 82"
+      ]
+    },
+    {
+      "pdfQuestion": 278,
+      "decision": "outside-task-scope",
+      "reason": "Tests pre-provisioning cost calculation, already V4 PDF 126 and outside Day 7/8 budget/report/egress alerting tasks."
+    },
+    {
+      "pdfQuestion": 279,
+      "decision": "near-duplicate",
+      "reason": "Percentage canary traffic splitting repeats mock 56/76 and V3 PDF 167, including the same decision under a different managed runtime.",
+      "comparisonRefs": [
+        "mock 56,76",
+        "V3 PDF 167"
+      ]
+    },
+    {
+      "pdfQuestion": 280,
+      "decision": "near-duplicate",
+      "reason": "Connecting two existing VPCs repeats mock 79. It does not introduce the target hybrid-site and failover-routing requirements of selected PDF 169.",
+      "comparisonRefs": [
+        "mock 79"
+      ]
+    },
+    {
+      "pdfQuestion": 281,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 3; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V3 PDF 281"
+      ]
+    },
+    {
+      "pdfQuestion": 282,
+      "decision": "outside-task-scope",
+      "reason": "Tests infrastructure templates, review workflow or reconciliation/provisioning tooling. These are not the target IAM custom-role, backup, audit or existing-instance tasks."
+    },
+    {
+      "pdfQuestion": 283,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 283"
+      ]
+    },
+    {
+      "pdfQuestion": 284,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 285,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 286,
+      "decision": "outside-task-scope",
+      "reason": "Tests disk throughput, local SSD and storage performance configuration. Target VM tasks concern CPU sizing, deletion protection, snapshots or failed MIG creation, not disk performance."
+    },
+    {
+      "pdfQuestion": 287,
+      "decision": "near-duplicate",
+      "reason": "Scheduled disk snapshots with automatic retention repeat mock 112. Changing the backup hour or retention length does not change the backup decision.",
+      "comparisonRefs": [
+        "mock 112"
+      ]
+    },
+    {
+      "pdfQuestion": 288,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 289,
+      "decision": "near-duplicate",
+      "reason": "Cross-project workload access repeats granting the source service account access at the destination resource, already in mock 36/116 and V2 PDF 130.",
+      "comparisonRefs": [
+        "mock 36,116",
+        "V2 PDF 130"
+      ]
+    },
+    {
+      "pdfQuestion": 290,
+      "decision": "outside-task-scope",
+      "reason": "Tests Cloud SQL connection authentication, pooling or user troubleshooting. Target service-account authorization is not a substitute for database connection design or diagnosis."
+    },
+    {
+      "pdfQuestion": 291,
+      "decision": "invalid-or-ambiguous",
+      "reason": "The stem says predefined roles contain only subsets of needed permissions, but choices assume all necessary permissions can be taken from them. Avoid repairing the requirement or assuming an unstated union covers the missing permissions."
+    },
+    {
+      "pdfQuestion": 292,
+      "decision": "selected",
+      "reason": "Managed selective bulk file transfer; see selectedComparison for requirement-level distinction from earlier practice.",
+      "studyDay": 8,
+      "conceptRefs": [
+        119
+      ],
+      "pages": [
+        173
+      ]
+    },
+    {
+      "pdfQuestion": 293,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 294,
+      "decision": "invalid-or-ambiguous",
+      "reason": "Zero-traffic revision prewarming requires appropriate traffic/tag prerequisites; unchanged options do not establish them. This also lies outside the target tasks.",
+      "comparisonRefs": [
+        "V4 prior exclusion review"
+      ]
+    },
+    {
+      "pdfQuestion": 295,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 296,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 296"
+      ]
+    },
+    {
+      "pdfQuestion": 297,
+      "decision": "outside-task-scope",
+      "reason": "Tests preserving hard-coded private addresses in a disconnected lift-and-shift migration. Target mock 91 requires ongoing hybrid connectivity between sites, not recreating a disconnected address plan."
+    },
+    {
+      "pdfQuestion": 298,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 299,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 299"
+      ]
+    },
+    {
+      "pdfQuestion": 300,
+      "decision": "near-duplicate",
+      "reason": "Exhausted primary-subnet expansion repeats mock 82; the same existing-range enlargement decision is already practiced.",
+      "comparisonRefs": [
+        "mock 82"
+      ]
+    },
+    {
+      "pdfQuestion": 301,
+      "decision": "near-duplicate",
+      "reason": "A native service metric and threshold alert is another variant of mock 123. Dataflow freshness is useful operational knowledge but does not supply a sufficiently distinct decision here.",
+      "comparisonRefs": [
+        "mock 123"
+      ]
+    },
+    {
+      "pdfQuestion": 302,
+      "decision": "near-duplicate",
+      "reason": "Attached workload identity and least-privilege resource grants repeat the VM credential decisions in V1 and V2; different API or pipeline names do not make a new decision.",
+      "comparisonRefs": [
+        "V1 VM service account",
+        "V2 PDF 187,177"
+      ]
+    },
+    {
+      "pdfQuestion": 303,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 303"
+      ]
+    },
+    {
+      "pdfQuestion": 304,
+      "decision": "outside-task-scope",
+      "reason": "Tests selecting a serverless/private application hosting architecture. Target mock 122 is procuring an existing database package, not redesigning arbitrary application runtimes."
+    },
+    {
+      "pdfQuestion": 305,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 305"
+      ]
+    },
+    {
+      "pdfQuestion": 306,
+      "decision": "near-duplicate",
+      "reason": "Billing exports and dashboard/SQL analysis repeat V1 billing analytics and V2 PDF 220. A cross-account dashboard or a different chart does not add a distinct export decision.",
+      "comparisonRefs": [
+        "mock 17",
+        "V2 PDF 220"
+      ]
+    },
+    {
+      "pdfQuestion": 307,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 2; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V2 PDF 307"
+      ]
+    },
+    {
+      "pdfQuestion": 308,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 309,
+      "decision": "outside-task-scope",
+      "reason": "Tests a load-balancer, DNS-record or session-routing design rather than firewall port control, hybrid VPN configuration or another task in mock 86–125."
+    },
+    {
+      "pdfQuestion": 310,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 310"
+      ]
+    },
+    {
+      "pdfQuestion": 311,
+      "decision": "outside-task-scope",
+      "reason": "Tests stable public NAT egress addresses for a third-party allowlist, not restricting allowed egress ports or establishing private hybrid routing."
+    },
+    {
+      "pdfQuestion": 312,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 312"
+      ]
+    },
+    {
+      "pdfQuestion": 313,
+      "decision": "outside-task-scope",
+      "reason": "Tests infrastructure templates, review workflow or reconciliation/provisioning tooling. These are not the target IAM custom-role, backup, audit or existing-instance tasks."
+    },
+    {
+      "pdfQuestion": 314,
+      "decision": "outside-task-scope",
+      "reason": "Tests infrastructure templates, review workflow or reconciliation/provisioning tooling. These are not the target IAM custom-role, backup, audit or existing-instance tasks."
+    },
+    {
+      "pdfQuestion": 315,
+      "decision": "already-used",
+      "reason": "Already included as a selected source in Version 4; excluded regardless of any new concept relationship.",
+      "comparisonRefs": [
+        "V4 PDF 315"
+      ]
+    },
+    {
+      "pdfQuestion": 316,
+      "decision": "outside-task-scope",
+      "reason": "Tests replacing an NFS server with managed file storage. No Day 7/8 task requires a file-share service selection."
+    },
+    {
+      "pdfQuestion": 317,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 318,
+      "decision": "outside-task-scope",
+      "reason": "Tests Kubernetes deployment structure, controller lifecycle, VPA/limits or general cluster reliability. Target Kubernetes tasks are Pending diagnosis, GPU placement and untrusted-code sandbox isolation; no shared-service substitution."
+    },
+    {
+      "pdfQuestion": 319,
+      "decision": "outside-task-scope",
+      "reason": "Tests database/product selection or data modeling for new workloads. Day 7/8 database tasks concern discovery, quotas, IAM, existing Spanner latency or capacity, not selecting a database engine."
+    },
+    {
+      "pdfQuestion": 320,
+      "decision": "outside-task-scope",
+      "reason": "Tests Cloud SQL connection authentication, pooling or user troubleshooting. Target service-account authorization is not a substitute for database connection design or diagnosis."
+    },
+    {
+      "pdfQuestion": 321,
+      "decision": "near-duplicate",
+      "reason": "Billing exports and dashboard/SQL analysis repeat V1 billing analytics and V2 PDF 220. A cross-account dashboard or a different chart does not add a distinct export decision.",
+      "comparisonRefs": [
+        "mock 17",
+        "V2 PDF 220"
+      ]
+    },
+    {
+      "pdfQuestion": 322,
+      "decision": "invalid-or-ambiguous",
+      "reason": "Damaged option boundaries merge runtime choices; do not reconstruct a new option list or answer count. The source is also outside the target operation scope.",
+      "comparisonRefs": [
+        "V4 prior exclusion review"
+      ]
+    }
+  ]
+}

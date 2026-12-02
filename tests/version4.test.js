@@ -10,7 +10,7 @@ test('V4 preserves all three older banks byte-for-byte and has its own attempt/c
   for(const [file,digest] of Object.entries(fidelity.preservedBankSha256))assert.equal(hash(readFileSync(new URL('../'+file,import.meta.url))),digest);
   assert.equal(storageKey('v4'),'cloud-fieldnotes-ace-attempt-v1:v4');
   assert.equal(bank.version,'ace-v4-2026-11-26');
-  for(const s of SETS.filter(s=>s.id!=='v4')){
+  for(const s of SETS.filter(s=>['v1','v2','v3'].includes(s.id))){
     const b=JSON.parse(readFileSync(new URL('../'+s.file,import.meta.url)));
     assert.notEqual(bank.version,b.version);
     assert.equal(restoreAttempt(JSON.stringify(freshAttempt(b.version,b.questions.length)),bank.version,17,bank.questions),null);
